@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jenny &amp; Fitzpatrick</title>
 <link rel="icon" type="image/png" sizes="96x96" href="icon.png"><link rel="apple-touch-icon" href="icon-home.png"><meta name="apple-mobile-web-app-title" content="J &amp; F">
 <meta property="og:title" content="Jenny &amp; Fitzpatrick"><meta property="og:description" content="Save the date! Saturday, August 7, 2027 in Snohomish, WA."><meta property="og:type" content="website"><meta property="og:url" content="https://jennyandfitz.com/"><meta property="og:image" content="https://jennyandfitz.com/share-4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,11 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 .link{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}.link:focus-visible{outline:2.5px solid;outline-offset:2px}
 .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+</head><body>
+<!-- lock --><div id="lock"><img src="img/seal.webp" alt="" width="420" height="420"><h1 class="names">Jenny &amp; Fitz</h1><p>We’re still putting this together. Come on in if you have the password.</p>
+<form id="lf"><label for="pw">Password</label><input id="pw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="no-go"><button class="btn">Open</button><p id="no-go" role="alert"></p></form></div>
+<script>document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();const i=document.getElementById('pw'),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jennyandfitz:'+i.value.trim().toLowerCase())))].map(b=>b.toString(16).padStart(2,'0')).join('');if(h!=='966e4bf87a8c784419ffa49390dc7883dee570a6f089bb2ba86b10a0d7036a94'){document.getElementById('no-go').textContent='That’s not it. Try again.';i.select();return}try{localStorage.setItem('jf-in',h)}catch{}location.reload()})</script><!-- /lock -->
 
 <style>
 #env{cursor:pointer;position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply;transition:opacity .45s 1.55s}
