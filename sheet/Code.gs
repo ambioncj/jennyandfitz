@@ -116,7 +116,7 @@ function sendGuest(to, r, bcc) {
     + '<p style="margin:0 0 16px">Hi ' + esc(who) + ',</p><p style="margin:0 0 22px">' + esc(hello) + '</p>'
     + '<div style="border-top:2px dashed #a9b8dc;border-bottom:2px dashed #a9b8dc;padding:18px 0;margin:0 0 22px"><p style="margin:0 0 12px;font-size:20px;line-height:1.4">Saturday, August 7, 2027<br>2pm to 10pm, Snohomish, WA</p>'
     + '<table role="presentation" cellpadding="0" cellspacing="0" style="font:16px/1.5 Georgia,serif;color:#263257">' + row('Coming', names) + (place ? row('Invite goes to', place) : '') + '</table></div>'
-    + button(google, 'Google Calendar') + button(file, 'Apple or Outlook')
+    + '<p style="margin:0 0 10px">Add it to your calendar:</p>' + button(google, 'Google Calendar') + button(file, 'Apple or Outlook')
     + '<p style="margin:12px 0 16px">' + next + '</p><p style="margin:0 0 22px">' + fix + '</p>'
     + '<p style="margin:0">With love,</p><p style="margin:0;font:italic 30px/1.3 Georgia,serif;color:#41539a">Jenny &amp; Fitz</p></div></div></div>';
   const mail = { to: to, name: FROM, subject: 'You’re on the list! Save the date: August 7, 2027', body: text, htmlBody: html };
