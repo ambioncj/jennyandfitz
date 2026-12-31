@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jenny &amp; Fitzpatrick</title>
+<link rel="icon" type="image/png" sizes="96x96" href="icon.png"><link rel="apple-touch-icon" href="icon-home.png"><meta name="apple-mobile-web-app-title" content="J &amp; F">
+<meta property="og:title" content="Jenny &amp; Fitzpatrick"><meta property="og:description" content="Save the date! Saturday, August 7, 2027 in Snohomish, WA."><meta property="og:type" content="website"><meta property="og:url" content="https://ambioncj.com/jennyandfitz/"><meta property="og:image" content="https://ambioncj.com/jennyandfitz/share-4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Save the date! Saturday, August 7, 2027 in Snohomish, WA.">
+<meta name="robots" content="noindex">
+<style>
+/* one palette, from the couple's save the date: hydrangea blue, cream paper, delphinium ink, sage */
+@font-face{font-family:Names;src:url(font/script.woff2);font-display:block}
+@font-face{font-family:Caps;src:url(font/caps.woff2);font-display:swap}
+@font-face{font-family:Letter;src:url(font/text.woff2);font-display:swap}
+@font-face{font-family:Letter;font-style:italic;src:url(font/text-i.woff2);font-display:swap}
+:root{--blue:#9fb6dc;--ink:#263257;--del:#41539a;--paper:#fbf4ea;--sage:#5f7046}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply;color:var(--ink);font:16.5px/1.65 Letter,Georgia,serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,fieldset{margin:0;padding:0;border:0}h1,h2,h3{font-weight:400;text-wrap:balance}img{display:block;max-width:100%;height:auto}main{overflow-x:clip}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}footer :focus-visible{outline-color:#fff!important}
+.names1 b,.names{font-family:Names,cursive;font-weight:400}h2{font:400 clamp(36px,5.4vw,52px)/1.05 Caps,Georgia,serif}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var(--ink);outline-offset:4px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 30px 0;background:var(--del);color:#fff;font:21px/1 Caps,Georgia,serif;border-radius:3px;box-shadow:0 1px 0 #ffffff55 inset,0 6px 14px -6px #1a2348aa;transition:background .2s,transform .1s}.btn:hover{background:#34457f}.btn:active{transform:translateY(2px)}.btn:focus-visible{outline:2.5px solid var(--ink);outline-offset:4px}
+.link{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}.link:focus-visible{outline:2.5px solid;outline-offset:2px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#env{cursor:pointer;position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply;transition:opacity .45s 1.55s}
+.sealed #env{display:grid}.sealed{overflow:hidden}
+.e{position:relative;width:min(88vw,620px,118svh);aspect-ratio:1.42;perspective:1400px;filter:drop-shadow(0 26px 26px #1a234855);animation:drop .9s cubic-bezier(.2,.9,.25,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px) rotate(-3deg)}}
+.e>*{position:absolute}.back{inset:0;background:#5b76b3;border-radius:5px}
+.letter{z-index:1;left:5%;right:5%;top:6%;height:88%;background:#f8f5ef url(img/sheet-l.webp) center/100% 100%;transition:transform .95s .5s cubic-bezier(.3,.8,.3,1)}.letter .names{font-size:clamp(34px,8.4vw,58px);line-height:1}
+.front{inset:0;width:100%;height:100%;z-index:2}
+.flap{inset:0 0 auto;height:62%;transform-origin:50% 0;transition:transform .6s cubic-bezier(.5,0,.4,1),z-index 0s .3s;z-index:3;filter:drop-shadow(0 4px 5px #1a234855)}.flap i{position:absolute;inset:0;background:linear-gradient(#8aa4d5,#9bb2de);clip-path:polygon(0 0,100% 0,53% 96%,50% 100%,47% 96%)}
+#seal{all:unset;position:absolute;cursor:pointer;z-index:4;left:50%;top:60%;width:27%;translate:-50% -50%;border-radius:50%;transition:opacity .3s,transform .35s}#seal:hover{transform:scale(1.04)}#seal:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hint{top:calc(100% + 26px);left:0;right:0;text-align:center;font:24px/1.2 Caps,Georgia,serif;transition:opacity .2s}
+#skip{position:absolute;right:20px;bottom:14px}
+.open #seal{opacity:0;transform:scale(1.25) rotate(8deg);pointer-events:none}.open .hint,.open #skip{opacity:0}.open .flap{transform:rotateX(178deg);z-index:0}.open .letter{transform:translateY(-74%)}.open #env{opacity:0;pointer-events:none}.open .e{animation:down 1s 1.35s cubic-bezier(.6,0,.9,.5) forwards}@keyframes down{to{transform:translateY(60vh)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sealed #cue,.sealed #tools{opacity:0}
+</style>
+<script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('jf-open'))document.documentElement.classList.add('sealed')}catch{document.documentElement.classList.add('sealed')}</script>
+<div id="env" role="dialog" aria-label="A sealed envelope"><div class="e"><div class="back"></div><div class="letter" aria-hidden="true"></div><svg class="front" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 71 56 142 0V100H0Z" fill="#849ed1"/><path d="M0 100 71 47 142 100Z" fill="#91a9d8"/><path d="M0 100 66 51Q71 47 76 51L142 100" fill="none" stroke="#6f8ac2" stroke-width=".5"/></svg><div class="flap"><i></i></div>
+<button id="seal" type="button" aria-label="Open the envelope"><img src="img/seal.webp" alt="" width="420" height="420"></button><p class="hint" aria-hidden="true">Tap the seal to open</p></div><button class="link" id="skip" type="button">Skip</button></div>
+
+<style>
+/* the walk in: paper frames stand one behind the other and the scroll moves you through them */
+#track{height:920svh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#cfe0f6;contain:paint}
+#stage>*,.gate>*{position:absolute}.sky{inset:0}.sky,.fr,.land,.ff,.gate,.step,.ph,#scrap{will-change:transform,opacity}
+#s1{background:linear-gradient(#8fb4ea,#d6e6f8 48%,#f5f1e4 72%)}#s2{background:linear-gradient(#6f86c9,#c9a9cf 34%,#f7c3a0 56%,#ffe2ad 72%);opacity:0}#s3{background:linear-gradient(#0b1334,#1f2f66 50%,#46599f 76%);opacity:0}
+#s3 canvas{width:100%;height:62%;display:block}
+#sun{width:min(23vw,150px);aspect-ratio:1;border-radius:50%;left:66%;top:0;background:radial-gradient(circle,#fff6da 0 56%,#ffe9b0 58% 100%);box-shadow:0 0 0 5px #fffdf8,0 0 90px 40px #fff3c988}
+.land{left:50%;bottom:min(0px,80svh - 57vw);width:max(114vw,136svh);height:auto;max-width:none;margin-left:calc(max(114vw,136svh)/-2 - min(8svh,60px));transform-origin:50% 100%}.land img,.land{display:block}.land img{width:100%}.land .n{position:absolute;inset:0;opacity:0}
+#md{width:max(100vw,108svh);margin-left:calc(max(100vw,108svh)/-2);bottom:-3svh}
+#warm{inset:0;background:linear-gradient(#ff9d5a00 30%,#ff9d5a66);opacity:0}
+#stage picture{inset:0;width:100%;height:100%;pointer-events:none}.fr,.gate .v{position:absolute}.fr{left:-4%;top:-4%;width:108%;height:108%;max-width:none}.ff{width:min(74vw,620px);max-width:none;top:16%}
+.gate{inset:0;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply}.gate .v{inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover}#wr{inset:0;width:100%;height:100%}
+/* the letter: three panels fold open to fill the screen, ink runs across, then colour soaks in */
+#sheet{inset:-1px;perspective:1700px;pointer-events:none}#sheet i{position:absolute;background-image:url(img/sheet-p.webp);background-size:100% 300%;left:0;right:0;height:33.5%;backface-visibility:hidden}
+#sheet i:nth-child(1){top:0;transform-origin:50% 100%}#sheet i:nth-child(2){top:33.25%;background-position:0 50%}#sheet i:nth-child(3){top:66.5%;background-position:0 100%;transform-origin:50% 0}
+@media(min-aspect-ratio:1){#sheet i{background-image:url(img/sheet-l.webp);background-size:300% 100%;top:0!important;height:100%;right:auto;width:33.5%}#sheet i:nth-child(1){transform-origin:100% 50%}#sheet i:nth-child(2){left:33.25%;background-position:50% 0}#sheet i:nth-child(3){left:66.5%;background-position:100% 0;transform-origin:0 50%}}
+.ink #sheet{animation:come .75s cubic-bezier(.2,.8,.25,1) both,soak 2.6s 5.2s ease-in-out both}@keyframes come{from{transform:translateY(14%) scale(.62)}}@keyframes soak{to{opacity:0}}
+.ink #sheet i:nth-child(1){--f:-178deg;animation:fold .95s .4s cubic-bezier(.35,0,.2,1) both}.ink #sheet i:nth-child(3){--f:178deg;animation:fold .95s .62s cubic-bezier(.35,0,.2,1) both}@keyframes fold{from{transform:rotateX(var(--f));filter:brightness(.72)}}
+@media(min-aspect-ratio:1){.ink #sheet i:nth-child(1){--f:178deg}.ink #sheet i:nth-child(3){--f:-178deg}@keyframes fold{from{transform:rotateY(var(--f));filter:brightness(.72)}}}
+.gate:not(.ink) #sheet{opacity:0}.blank #sheet,.blank #art,.blank .names1,.blank .v,.blank #cue{visibility:hidden}.ink .v{animation:show 0s 2s both}@keyframes show{from{visibility:hidden}}
+#art{inset:0;width:100%;height:100%;opacity:.2}@media(max-width:600px){#art{opacity:.13}@keyframes settle{from{opacity:1}to{opacity:.13}}}.ink #art{animation:settle 2.6s 5.2s ease-in-out both}@keyframes settle{from{opacity:1}to{opacity:.2}}
+.names1 b{position:relative}#nm{position:absolute;left:50%;top:50%;width:4.1em;aspect-ratio:2000/1040;transform:translate(-50%,-50%)}.gl .names1 b span{opacity:0}
+.names1 p i{font-style:normal}.ink .names1 p i{animation:dry .5s calc(var(--n)*.028s + var(--s)) both}@keyframes dry{from{opacity:0;text-shadow:0 0 9px var(--del)}40%{text-shadow:0 0 7px var(--del)}to{text-shadow:0 0 0 #0000}}
+.ink #cue{animation:rise .8s 6.4s both}
+.names1{inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px 9svh;gap:1.6svh;font:clamp(20px,2.6svh,36px)/1.25 Caps,Georgia,serif}
+.names1 b{font-size:min(23.5vw,21svh,300px);line-height:.82;color:var(--del);padding:.09em .1em .12em}.names1 b span{display:block}
+#cue{left:0;right:0;bottom:max(24px,3.4svh);text-align:center;font:italic 16.5px Letter,Georgia,serif}#cue::after{content:"";display:block;width:0;height:34px;margin:8px auto 0;border-left:3px dashed var(--del);animation:sew 1.6s steps(5) infinite}@keyframes sew{from{clip-path:inset(0 0 100%)}}
+/* the way on: a labelled button that also walks you there, and a stitched thread that shows how far you are */
+#next{all:unset;position:absolute;box-sizing:border-box;cursor:pointer;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:54px;padding:4px 20px 3px 24px;border-radius:30px;background:#fffdf8;color:var(--ink);font:21px/1.1 Caps,Georgia,serif;white-space:nowrap;box-shadow:0 0 0 2px var(--del),0 8px 20px -6px #1a2348aa;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.guide #next{opacity:1;visibility:visible}#next.off{opacity:0!important;visibility:hidden!important}#next:focus-visible{outline:3px solid var(--ink);outline-offset:4px}#next:hover{background:#fff}
+#next svg{flex:none;animation:nod 1.7s ease-in-out infinite}@keyframes nod{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}.quiet #next svg{animation:none}
+#thread{right:13px;top:50%;height:min(46svh,380px);width:16px;transform:translateY(-50%);border-radius:8px;background:#fffdf8;box-shadow:0 0 0 1.5px var(--del),0 5px 12px -4px #1a234899;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;pointer-events:none}.going #thread{opacity:1;visibility:visible}
+#thread::before,#thread b{content:"";position:absolute;left:6.5px;width:3px;top:10px;bottom:10px;background:repeating-linear-gradient(#a9b8dc 0 7px,#0000 7px 12px)}#thread b{bottom:auto;height:calc(var(--p,0)*(100% - 20px));background:repeating-linear-gradient(var(--del) 0 7px,#0000 7px 12px)}
+#thread i{position:absolute;left:-9px;top:calc(10px + var(--p,0)*(100% - 20px) - 17px);width:34px;height:34px;background:url(img/sprites.webp) -34px 0/476px 34px;filter:drop-shadow(0 2px 3px #1a234888)}
+@media(max-height:480px){#thread{height:58svh}#next{min-height:46px;bottom:10px;font-size:18px}}
+#scrap{--w:min(86vw,440px,60svh);left:50%;top:50%;width:var(--w);aspect-ratio:900/1150;margin:calc(var(--w)*-.64) 0 0 calc(var(--w)/-2);background:url(img/note.webp) center/100% 100%;display:grid;align-content:center;gap:1.1em;padding:calc(var(--w)*.09) calc(var(--w)*.13) calc(var(--w)*.08);font-size:clamp(14.5px,2.1svh,17.5px);line-height:1.55;visibility:hidden}#scrap h2{font-size:clamp(30px,5svh,42px)}
+.step{left:0;right:0;top:min(11svh,90px);padding:0 24px;text-align:center;visibility:hidden;font-size:18px;color:var(--ink)}.step h2{font-size:clamp(46px,8.4vw,108px);line-height:.98;margin-bottom:.16em}.step.lit{color:#fff}
+.ph{--w:min(54vw,31svh,400px);left:50%;top:50%;width:var(--w);max-width:none;margin:calc(var(--w)*-.61) 0 0 calc(var(--w)/-2);visibility:hidden}@media(min-aspect-ratio:1){.ph{--w:min(31vw,56svh,460px)}}
+#fly{inset:0;width:100%;height:100%;pointer-events:none}
+#tools{position:fixed;z-index:9;right:16px;top:max(14px,env(safe-area-inset-top));display:flex;gap:8px;transition:opacity .3s,visibility .3s}#tools.off{opacity:0;visibility:hidden}#tools .btn{min-height:46px;padding:3px 20px 0;background:var(--paper);color:var(--ink)}#tools .btn:hover{background:#fff}#tools #mo{padding:0;width:46px}#mo .pl,#mo[aria-pressed=true] .pa{display:none}#mo[aria-pressed=true] .pl{display:block}.quiet #cue::after{animation:none}
+@media(min-aspect-ratio:1){#md{bottom:min(-3svh,40svh - 35vw)}}@media(max-width:600px){#cue{left:56%}}@media(max-height:560px){#scrap{--w:62vw;aspect-ratio:1.9;margin-top:-17vw;padding:30px 60px 24px}#cue{display:none}.step{top:6svh}}
+</style>
+<main><div class="sr"><h1 id="top" tabindex="-1">Jenny &amp; Fitzpatrick are getting married</h1><p>Save the date for the wedding of Jenny and Fitzpatrick on Saturday, August 7, 2027, from 2pm until 10pm in Snohomish, Washington. Official invites with all the details go out between the end of March and mid April.</p><p>We’re making it official! You’ve all played a special part in our story, whether you know it or not. We feel so lucky to have you in our lives and couldn’t imagine our big day without you.</p><p>Three photos of Jenny and Fitzpatrick on a beach after getting engaged: smiling with her ring, cheek to cheek, and laughing as he kisses her head.</p></div>
+<div id="tools"><button class="btn" id="mo" type="button" aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="pa" d="M5 3h3.5v14H5zM11.500 3H15v14h-3.500z"/><path class="pl" d="M5 3l12 7-12 7z"/></svg></button><a class="btn" id="rs" href="#reply">Reply</a></div>
+<section id="track" aria-label="The invitation"><div id="stage">
+<div class="sky" id="s1"></div><div class="sky" id="s2"></div><div class="sky" id="s3"><canvas id="st"></canvas></div><div id="sun"></div>
+<div class="land" id="mt"><img src="img/mt.webp" alt=""><img class="n" src="img/mtn.webp" alt=""></div>
+<div class="land" id="hl"><img src="img/hl.webp" alt=""><img class="n" src="img/hln.webp" alt=""></div>
+<div class="land" id="fd"><img src="img/fd.webp" alt=""><img class="n" src="img/fdn.webp" alt=""></div>
+<div id="warm"></div>
+<div class="step" id="t1" aria-hidden="true"><h2>Saturday, August 7</h2><p>2027, starting at 2pm</p></div>
+<div class="step" id="t2" aria-hidden="true"><h2>Snohomish, Washington</h2><p>Venue details will come with your official invite.</p></div>
+<div class="step lit" id="t3"><h2 aria-hidden="true">Until 10pm</h2><p aria-hidden="true" style="margin-bottom:20px">Stay for the fireflies.</p><a class="btn" href="#reply">Send your reply</a></div>
+<div class="land" id="md"><img src="img/md.webp" alt=""><img class="n" src="img/mdn.webp" alt=""></div>
+<canvas id="fly"></canvas>
+<picture><source media="(min-aspect-ratio:1)" srcset="img/c-l.webp"><img class="fr" id="fc" src="img/c-p.webp" alt=""></picture>
+<img class="ff" id="g2" src="img/f2.webp" alt="" style="right:-30%">
+<picture><source media="(min-aspect-ratio:1)" srcset="img/b-l.webp"><img class="fr" id="fb" src="img/b-p.webp" alt=""></picture>
+<picture><source media="(min-aspect-ratio:1)" srcset="img/a-l.webp"><img class="fr" id="fa" src="img/a-p.webp" alt=""></picture>
+<div id="scrap" aria-hidden="true"><h2>We’re making it official!</h2><p>You’ve all played a special part in our story, whether you know it or not. We feel so lucky to have you in our lives and couldn’t imagine our big day without you.</p></div>
+<img class="ph" id="p1" src="img/p1.webp" alt=""><img class="ph" id="p2" src="img/p2.webp" alt=""><img class="ph" id="p3" src="img/p3.webp" alt="">
+<img class="ff" id="g1" src="img/f1.webp" alt="" style="left:-34%">
+<div class="gate blank" id="gate"><picture><source media="(min-aspect-ratio:1)" srcset="img/v-l.webp"><img class="v" src="img/v-p.webp" alt=""></picture><div id="sheet" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="art" aria-hidden="true"></canvas><canvas id="wr"></canvas>
+<div class="names1" aria-hidden="true"><p>Save the date for the wedding of</p><b><span>Jenny &amp;</span><span>Fitzpatrick</span><canvas id="nm"></canvas></b><p>August 7, 2027</p></div></div>
+<div id="thread" aria-hidden="true"><b></b><i></i></div>
+<button id="next" type="button"><span id="nl">Scroll or tap</span><svg viewBox="0 0 20 24" width="20" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v19M2.500 13.500 10 21l7.500-7.500"/></svg></button><span class="sr" id="said" role="status"></span>
+</div></section>
+
+<style>
+.stamp{position:relative;aspect-ratio:4/4.7;background:#fff}.stamp>div{position:relative;height:100%;overflow:hidden}.shadow{filter:drop-shadow(0 6px 8px #1a234844)}
+.reply{position:relative;padding:104px 0 96px}.reply .strip{position:absolute;left:0;top:-60px;width:100%;min-width:1100px;max-width:none;z-index:2;height:110px;object-fit:cover}.reply h2{font-size:clamp(44px,7vw,84px)}.lead{margin:12px 0 34px;font-size:18px;max-width:34em}
+.reply .bl{position:absolute;pointer-events:none;max-width:none;z-index:1}.reply .b1{width:min(50vw,360px);right:max(-9vw,-60px);top:-84px;z-index:3}.reply .b2{width:min(40vw,300px);left:-9vw;bottom:-70px}.post{z-index:2}
+.post{position:relative;display:grid;background:#fffaf1;box-shadow:0 1px 0 #fff inset,0 18px 30px -12px #1a234866;border-radius:3px;padding:26px 22px 30px}
+.left{display:grid;gap:22px;align-content:start}.right{display:grid;align-content:space-between;gap:30px}
+label,legend{font:20px/1.25 Caps,Georgia,serif;display:block;padding:0}label small{font:italic 14.5px Letter,Georgia,serif}
+.in{all:unset;box-sizing:border-box;display:block;width:100%;height:46px;border-bottom:1.5px solid #7f8fbd;font:17px Letter,Georgia,serif;color:var(--ink);cursor:text}.in[aria-invalid]{border-color:#8c1f3f}.in:focus{border-bottom:2.5px solid var(--del)}.in:focus-visible{outline:2px solid var(--del);outline-offset:3px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:62px;padding:4px 6px 0;text-align:center;border:1.5px solid #7f8fbd;border-radius:3px;font-size:23px;transition:background .2s,color .2s}.pick input:checked+span{background:var(--del);border-color:var(--del);color:#fff}.pick input:focus-visible+span{outline:2.5px solid var(--ink);outline-offset:3px}
+#more{display:grid;gap:22px}#err{color:#8c1f3f}
+.mark{position:relative;justify-self:end;width:132px}.mark .stamp{padding:8px;--m:radial-gradient(circle 3.4px,#0000 96%,#000) -6px -6px/12px 12px round,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;-webkit-mask:var(--m);mask:var(--m)}.mark .stamp>div{padding:0;background:#cfdcf1}.mark .stamp img{position:absolute;left:8%;top:9%;width:84%}
+#pm{position:absolute;width:210px;max-width:none;left:-112px;top:26px;opacity:0;transform:rotate(-11deg)}.sent #pm{opacity:.85;animation:slam .4s .15s cubic-bezier(.2,1.3,.4,1) both}@keyframes slam{from{opacity:0;transform:rotate(-24deg) scale(1.9)}}
+.addr{font:23px/1.2 Caps,Georgia,serif}.addr p{border-bottom:1.5px solid #7f8fbd;padding:12px 0 5px}.addr .names{font-size:40px;line-height:1;color:var(--del);padding-bottom:2px}
+#done{display:grid;gap:16px;align-content:center;justify-items:start;min-height:280px}#done h3{font:clamp(34px,5vw,46px)/1.05 Caps,Georgia,serif}.sent #done{animation:rise .7s .3s both}#done .row{display:flex;flex-wrap:wrap;gap:4px 26px}
+@media(max-width:799px){.right{order:-1;padding-bottom:26px;gap:0}.addr{margin-top:-104px;padding-right:150px;min-height:128px;display:grid;align-content:end}.addr p:nth-child(n+3){display:none}.mark{width:104px}#pm{width:150px;left:-58px;top:62px}}
+@media(max-width:380px){.addr .names{font-size:32px}.addr{font-size:20px;padding-right:128px}}
+@media(min-width:800px){.post{grid-template-columns:1.35fr 1fr;padding:44px 46px}.left{padding-right:46px;border-right:1.5px solid #b9c4e0}.right{padding-left:46px}.mark{width:158px}}
+</style>
+<section class="reply" id="reply"><img class="strip" src="img/strip.webp" alt=""><img class="bl b1" src="img/corner.webp" alt=""><div class="wrap"><h2>Can you make it?</h2><p class="lead">This is our save the date. Let us know by March 31 if you can come, and where to send your official invite. Those go out between the end of March and mid April.</p>
+<div class="post" id="post"><div class="left">
+<form id="form" class="left" style="border:0;padding:0" novalidate>
+<fieldset><legend class="sr">Can you make it?</legend><div class="pick"><label><input type="radio" name="ans" id="yes" value="yes"><span>Going</span></label><label><input type="radio" name="ans" id="no" value="no"><span>Can’t go</span></label></div></fieldset>
+<div id="more">
+<div><label for="name">Your name</label><input class="in" id="name" autocomplete="name" maxlength="60" aria-required="true"></div>
+<div class="on"><label for="email">Email <small>for updates and your invite</small></label><input class="in" id="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></div>
+<div class="on"><label for="plus">Bringing your significant other? <small>add their name</small></label><input class="in" id="plus" autocomplete="off" maxlength="60"></div>
+<div class="on"><label for="addr">Mailing address <small>so we can mail your invite</small></label><input class="in" id="addr" autocomplete="street-address" maxlength="200"></div>
+<div><label for="note">A note for us</label><input class="in" id="note" autocomplete="off" maxlength="300"></div></div>
+<p id="err" role="alert" hidden></p><div><button class="btn" type="submit" id="send">Send reply</button></div></form>
+<div id="done" role="status" tabindex="-1" hidden><h3 id="dt"></h3><p id="dp"></p><p id="pv"><i>This is a preview, so nothing was sent or saved.</i></p><div class="row"><a class="link" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a><button class="link" id="edit" type="button">Change my answer</button></div></div>
+</div>
+<div class="right" aria-hidden="true"><div class="mark"><div class="shadow"><div class="stamp"><div><img src="img/bloom.webp" alt=""></div></div></div>
+<svg id="pm" viewBox="0 0 210 100" fill="none" stroke="#263257" stroke-width="2"><circle cx="52" cy="50" r="44"/><circle cx="52" cy="50" r="30"/><path d="M98 26q14-9 28 0t28 0 28 0 24 0M100 42q14-9 28 0t28 0 28 0 24 0M100 58q14-9 28 0t28 0 28 0 24 0M98 74q14-9 28 0t28 0 28 0 24 0"/><g fill="#263257" stroke="none" font-family="Caps,Georgia,serif" text-anchor="middle"><text x="52" y="48" font-size="15">AUG 7</text><text x="52" y="63" font-size="15">2027</text><path id="arc" d="M16 52A36 36 0 0 1 88 52" fill="none"/><text font-size="11"><textPath href="#arc" startOffset="50%">SNOHOMISH, WA</textPath></text></g></svg></div>
+<div class="addr"><p class="names">Jenny &amp; Fitzpatrick</p><p>Snohomish, WA</p><p id="from">&nbsp;</p></div></div>
+</div></div></section></main>
+
+<style>
+footer{position:relative;background:var(--del);color:#fff;overflow:hidden}footer .wrap{display:grid;gap:14px;padding:64px 0 56px;position:relative}
+#count{position:relative;z-index:1}#count h2{font-size:clamp(34px,5vw,52px);margin-bottom:18px}#clock{display:flex;gap:clamp(8px,1.6vw,16px)}
+#clock div{width:clamp(70px,19.5vw,124px);padding:14px 4px 9px;text-align:center;background:repeating-linear-gradient(90deg,var(--del) 0 7px,#0000 7px 12px) 50% 58px/calc(100% - 20px) 2px no-repeat,var(--paper);color:var(--del);border-radius:3px;box-shadow:0 9px 18px -7px #10183acc;font:17px/1.2 Caps,Georgia,serif}
+#clock b{display:block;height:48px;margin-bottom:7px;font:400 clamp(40px,11vw,46px)/46px Caps,Georgia,serif;overflow:hidden}#clock b span{display:block}#clock b.tick span{animation:tick .3s ease-out}@keyframes tick{from{transform:translateY(-45%);opacity:0}}.quiet #clock b span{animation:none}
+@media(min-width:700px){#clock div{padding:18px 6px 12px;background-position:50% 92px,0 0;font-size:20px}#clock b{height:78px;font-size:74px;line-height:76px;margin-bottom:10px}}
+footer img{position:absolute;right:-60px;bottom:-190px;width:min(56vw,480px);max-width:none;transform:rotate(8deg)}footer .links{display:grid;justify-items:start;position:relative}
+</style>
+<footer><img src="img/corner.webp" alt=""><div class="wrap"><div id="count"><h2 id="ch">Until we say I do</h2><p class="sr" id="cs">Saturday, August 7, 2027 at 2pm</p><div id="clock" aria-hidden="true"></div></div><div class="links"><button class="link" id="again" type="button">Open the envelope again</button><a class="link" href="https://ambioncj.com">Made by ambioncj</a></div></div></footer>
+
+<script>
+{
+const API='';  // the couple's sheet goes here once they say yes. empty means preview
+const $=i=>document.getElementById(i),root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');
+const store=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch{return null}};
+// the envelope
+const inert=on=>{document.querySelector('main').inert=on;document.querySelector('footer').inert=on};
+let timer=0;
+const finish=()=>{clearTimeout(timer);self.write?.(true);root.classList.remove('sealed','open');inert(false);store('jf-open','1');if($('env').contains(document.activeElement)||document.activeElement===document.body)$('top').focus({preventScroll:true})};
+const open=()=>{if(root.classList.contains('open'))return;root.classList.add('open');inert(false);timer=setTimeout(finish,2700);setTimeout(()=>self.write?.(),1450)};
+if(root.classList.contains('sealed'))inert(true);
+$('env').addEventListener('click',e=>{if(!e.target.closest('#skip'))open()});$('skip').addEventListener('click',()=>{self.write?.(false,true);finish()});
+$('again').addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});if(still.matches)return;self.unwrite?.();root.classList.add('sealed');inert(true);$('seal').focus({preventScroll:true})});
+$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Jenny & Fitzpatrick’s wedding')+'&dates=20270807T140000/20270807T220000&ctz=America/Los_Angeles&location='+encodeURIComponent('Snohomish, WA');
+// the postcard
+const ids=['name','email','plus','addr','note'],ans=()=>document.querySelector('[name=ans]:checked')?.value;
+const sync=()=>{document.querySelectorAll('.on').forEach(e=>e.hidden=ans()==='no');$('from').textContent=$('name').value.trim()?'From '+$('name').value.trim():'\u00a0'};
+const draft=()=>store('jf-draft',JSON.stringify([ans(),...ids.map(i=>$(i).value)]));
+try{const d=JSON.parse(store('jf-draft'));if(d){if(d[0])$(d[0]).checked=true;ids.forEach((i,n)=>$(i).value=d[n+1]||'')}}catch{}
+sync();
+// one key per phone, so changing an answer updates the same row instead of adding another
+let keep='';const myKey=()=>{try{keep=localStorage.getItem('jf-key')||keep}catch{}if(!keep){keep=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')}try{localStorage.setItem('jf-key',keep)}catch{}return keep};
+const oops=(m,f)=>{$('err').textContent=m;$('err').hidden=!m;document.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')});if(f){$(f).setAttribute('aria-invalid','true');$(f).setAttribute('aria-describedby','err');$(f).focus()}};
+$('form').addEventListener('input',()=>{oops('');sync();draft()});
+$('form').addEventListener('submit',async e=>{e.preventDefault();const a=ans(),v=Object.fromEntries(ids.map(i=>[i,$(i).value.trim()]));
+  if(!a)return oops('Pick Going or Can’t go first.','yes');
+  if(!v.name)return oops('Add your name so we know who this is.','name');
+  if(a==='yes'&&!/^\S+@\S+\.\S+$/.test(v.email))return oops('Add an email so we can send your invite.','email');
+  if(API){$('send').disabled=true;$('send').textContent='Sending';
+    try{const r=await fetch(API,{method:'POST',body:JSON.stringify({status:a,key:myKey(),...v})}).then(r=>r.json());if(r.closed)return oops('Replies are closed now. Please text us instead.');if(!r.ok)throw 0}catch{return oops('That didn’t send. Please try again.')}finally{$('send').disabled=false;$('send').textContent='Send reply'}}
+  store('jf-draft','');
+  $('dt').textContent=a==='yes'?'See you in Snohomish, '+v.name.split(/\s+/)[0]+'!':'We’ll miss you, '+v.name.split(/\s+/)[0]+'.';
+  $('dp').textContent=a==='yes'?(v.plus?'You and '+v.plus+' are on the list. ':'You’re on the list. ')+'Your official invite is coming between the end of March and mid April.':'Thank you for letting us know. If plans change, you can change your answer until March 31.';
+  $('cal').hidden=a==='no';$('pv').hidden=!!API;$('form').hidden=true;$('done').hidden=false;$('post').classList.add('sent');$('reply').scrollIntoView();$('done').focus({preventScroll:true})});
+$('edit').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=false;$('post').classList.remove('sent');$('name').focus({preventScroll:true})});
+}
+
+{
+const $=i=>document.getElementById(i),mq=matchMedia('(prefers-reduced-motion:reduce)'),calm={off:false,get matches(){return mq.matches||this.off}},lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+// the stops along the walk: scroll position, what is said aloud on arrival, and the button label that leads there
+const STOPS=[[0,'Their names',''],[.23,'Their note to you: We’re making it official!','Their note'],[.455,'Three engagement photos','Their photos'],[.685,'Saturday, August 7, 2027, starting at 2pm','The day'],[.808,'Snohomish, Washington','The place'],[.957,'Until 10pm. Send your reply is the next button.','The night']];let at=0,glideId=0;
+const track=$('track'),stage=$('stage');let W=1,H=1,D=1;
+// scroll position to camera depth. flat stretches are where there is something to read
+const KEY=[[0,0],[.13,.3],[.24,.8],[.35,.95],[.56,2.3],[1,2.5]];
+const depth=p=>{let i=1;while(i<KEY.length-1&&p>KEY[i][0])i++;const[a,x]=KEY[i-1],[b,y]=KEY[i];return mix(x,y,lim((p-a)/(b-a)))};
+const paper=[['fa',1.3],['fb',1.72],['fc',2.12]],soft=[['g1',.98,-.16],['g2',2.05,.16]];
+const put=(e,o,t)=>{e.style.visibility=o<.004?'hidden':'visible';e.style.opacity=o;if(t!==undefined)e.style.transform=t};
+const band=(p,a,b,c,d)=>lim((p-a)/(b-a))*(1-lim((p-c)/(d-c)));
+let night=0,cur=-1;
+const draw=P=>{const p=P<.32?P*.375/.32:P<.48?.375+(P-.32)/.16*.015:.39+(P-.48)/.52*.61,c=depth(p),still=calm.matches;
+  // the frosted sheet
+  put($('gate'),1-lim((c-.1)/.24),still?'none':`scale(${1/(1-Math.min(c,.5)*.95)})`);
+  document.querySelector('.names1').style.opacity=c>0?1-lim((c-.03)/.14):'';
+  for(const[i,z]of paper){const d=z-c;put($(i),still?0:lim((d-.2)/.16),`scale(${i==='fa'?Math.max(1,1/Math.max(d,.2)):1/Math.max(d,.2)})`)}
+  for(const[i,z,x]of soft){const d=z-c;put($(i),still?0:lim((d-.18)/.3)*lim((1.05-d)/.3),`translateX(${x*W/Math.max(d,.2)*-.4}px) scale(${.8/Math.max(d,.2)})`)}
+  const n=1.8-c;put($('scrap'),band(p,.15,.21,.345,.372),still?'none':`rotate(-1.6deg) scale(${.86/Math.max(n,.4)})`);
+  // their photos land on the table one by one, then lift away as you walk on
+  const wide=W>H,out=ease(lim((P-.475)/.07));[['p1',wide?-.29:-.2,wide?.02:-.25,-7],['p2',wide?.29:.2,wide?-.02:.25,6],['p3',0,0,-2]].forEach(([i,x,y,a],n)=>{const t=ease(lim((P-.315-n*.035)/.04)),k=n<2?1.6:.35;
+    put($(i),t*(1-out),still?`translate(${x*W}px,${y*H}px) rotate(${a}deg)`:`translate(${(x*(1+out*k))*W}px,${(y*(1+out*k)-(1-t)*.12)*H}px) rotate(${a+(1-t)*(n%2?14:-14)}deg) scale(${(1+(1-t)*.5)*(1+out*(n<2?.5:1.5))})`)});
+  // where you are, and what the button says next
+  if(P>.012)document.documentElement.classList.add('guide');document.documentElement.classList.toggle('going',P>.03);$('thread').style.setProperty('--p',P);
+  at=0;while(at<STOPS.length-1&&P>=STOPS[at+1][0]-.012)at++;const nx=STOPS[at+1],say=at?nx?.[2]:'Scroll or tap';if(nx&&$('nl').textContent!==say){$('nl').textContent=say;$('next').setAttribute('aria-label',at?'Next: '+say:'Scroll, or tap to go to the next part: '+nx[2])}$('next').classList.toggle('off',!nx);
+  // the valley
+  const v=lim((p-.4)/.6),k=ease(lim((p-.38)/.2));
+  [['mt',.03,.30],['hl',.07,.16],['fd',.12,0]].forEach(([i,s,y],n)=>{$(i).style.transform=still?`translateY(${-y*0}px)`:`translateY(${(1-k)*(3-n)*3+(-[9,3,0][n])}svh) scale(${1+s*v})`});
+  $('md').style.transform=still?'none':`translateY(${(1-ease(lim((p-.5)/.12)))*70}%) scale(${1+v*.1})`;
+  const gold=ease(lim((p-.68)/.09)),dark=ease(lim((p-.81)/.1));night=dark;
+  $('s2').style.opacity=gold;$('s3').style.opacity=dark;$('warm').style.opacity=gold*(1-dark);document.querySelectorAll('.land .n').forEach(e=>e.style.opacity=dark);
+  $('sun').style.transform=`translate(${-v*W*.12}px,${mix(.1,.62,ease(lim((p-.52)/.32)))*H}px)`;$('sun').style.opacity=1-dark;
+  put($('t1'),band(p,.565,.6,.66,.69),`translateY(${(1-lim((p-.565)/.05))*26}px)`);put($('t2'),band(p,.71,.745,.8,.825),`translateY(${(1-lim((p-.71)/.05))*26}px)`);put($('t3'),band(p,.875,.915,2,3),`translateY(${(1-lim((p-.875)/.05))*26}px)`);
+  const r=$('reply').getBoundingClientRect();$('tools').classList.toggle('off',r.top<H*.6);
+};
+const where=()=>lim(scrollY/Math.max(1,track.offsetHeight-H));
+let run=0,last=0;const tick=()=>{const g=where(),now=performance.now(),dt=Math.min(.1,(now-last)/1e3);last=now;cur=cur<0||calm.matches?g:mix(cur,g,1-Math.exp(-dt*9));if(Math.abs(cur-g)<.0004)cur=g;draw(cur);if(!calm.off||!night||clean)flies();if(cur!==g||(night>.02&&scrollY<track.offsetHeight&&!calm.matches&&!document.hidden))requestAnimationFrame(tick);else run=0};
+const kick=()=>{if(!run){run=1;last=performance.now()-16;requestAnimationFrame(tick)}};
+// fireflies
+const fx=$('fly').getContext('2d'),bugs=Array.from({length:46},(_,i)=>({x:(i*.7549)%1,y:.4+((i*.5698)%1)*.52,s:1.6+(i%5)*.7,a:i*1.7}));let clean=true;
+const flies=()=>{if(night<.02){if(!clean){fx.clearRect(0,0,W*D,H*D);clean=true}return}clean=false;const t=performance.now()/1e3;fx.setTransform(D,0,0,D,0,0);fx.clearRect(0,0,W,H);
+  for(const b of bugs){const x=(b.x+Math.sin(t*.23+b.a)*.035)*W,y=(b.y+Math.cos(t*.31+b.a*1.3)*.03)*H,o=night*(.25+.75*Math.max(0,Math.sin(t*1.1+b.a*2.1))),r=b.s*7,g=fx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,250,190,${o})`);g.addColorStop(.18,`rgba(255,226,110,${o*.75})`);g.addColorStop(1,'rgba(255,214,90,0)');fx.fillStyle=g;fx.fillRect(x-r,y-r,2*r,2*r)}};
+// the garden that grows around their names: stems draw, leaves open, petals pop one by one
+const wr=$('wr'),cx=wr.getContext('2d'),sheet=new Image();sheet.src='img/sprites.webp';let parts=[],stems=[],born=null,ran=0;
+const plant=()=>{let q=11;const R=(a,b)=>{q=q*16807%2147483647;return a+(b-a)*q/2147483647},P=a=>a[Math.floor(R(0,a.length))];parts=[];stems=[];const U=Math.min(W,H*.62,620);
+  const pt=(s,t)=>{const u=1-t;return[u*u*s[0]+2*u*t*s[2]+t*t*s[4],u*u*s[1]+2*u*t*s[3]+t*t*s[5],Math.atan2(2*u*(s[3]-s[1])+2*t*(s[5]-s[3]),2*u*(s[2]-s[0])+2*t*(s[4]-s[2]))]};
+  const add=(k,x,y,s,r,t)=>parts.push({k,x,y,s,r,t});
+  const stem=(kind,x,y,ang,len,bend,t0)=>{const a=ang*Math.PI/180,s=[x,y,x+Math.cos(a+bend*.6)*len*.55,y+Math.sin(a+bend*.6)*len*.55,x+Math.cos(a)*len,y+Math.sin(a)*len];stems.push({s,t:t0,w:U*.006});
+    if(kind==='leaf')for(let i=1;i<=10;i++){const t=i/10,[X,Y,A]=pt(s,t);for(const m of[-1,1])add(8+Math.floor(R(0,3)),X,Y,U*(.125-t*.055),A+Math.PI/2+m*R(.75,1.05),t0+t*1.1)}
+    if(kind==='spike')for(let i=0;i<26;i++){const t=.2+i/26*.8,[X,Y,A]=pt(s,t),z=U*(.15-t*.105),m=i%2?1:-1;add(P([4,5,1,1,3,0]),X+Math.cos(A+1.57)*m*z*.4,Y+Math.sin(A+1.57)*m*z*.4,z,R(0,6),t0+.2+t*1.2)}
+    if(kind==='mist')for(let i=0;i<22;i++){const t=R(.35,1),[X,Y,A]=pt(s,t),z=U*R(.02,.11);add(11,X+Math.cos(A+1.57)*z*(i%2?1:-1),Y+Math.sin(A+1.57)*z*(i%2?1:-1),U*R(.045,.07),R(0,6),t0+.3+t*1.2)}};
+  const head=(x,y,r,set,t0)=>{for(let i=0;i<46;i++){const d=Math.sqrt((45-i)/45)*r,a=i*2.39996;add(P(set),x+Math.cos(a)*d,y+Math.sin(a)*d*.94,r*R(.52,.66),R(0,6),t0+i*.021)}};
+  const B=[0,1,2,3],C=[6,7],V=[4,5,1,3];
+  const corner=(x,y,b,t,m=1)=>{const U=Math.min(W,H*.62,620)*m;stem('leaf',x,y,b-40,U*.7,-.3,t);stem('leaf',x,y,b-4,U*.72,.22,t+.12);stem('leaf',x,y,b+44,U*.7,.3,t+.1);
+    const h=(f,l,r,s,q)=>{const a=(b+f)*Math.PI/180;head(x+Math.cos(a)*U*l,y+Math.sin(a)*U*l,U*r,s,t+q)},mist=(f,l)=>{const a=(b+f)*Math.PI/180;for(let i=0;i<13;i++)add(11,x+Math.cos(a)*U*l+R(-.09,.09)*U,y+Math.sin(a)*U*l+R(-.09,.09)*U,U*R(.045,.075),R(0,6),t+.9+i*.03)};
+    // wisps of grass, and amaranth hanging from the top corner the way it does in a vase
+    for(let i=0;i<7;i++){const f=-54+i*18,a=(b+f*.45)*Math.PI/180,e=(b+f*1.35)*Math.PI/180,l=U*R(.5,.74);stems.push({s:[x,y,x+Math.cos(a)*l*.95,y+Math.sin(a)*l*.95,x+Math.cos(e)*l*1.06,y+Math.sin(e)*l*1.06+U*.1],t:t+.15+i*.05,w:U*.0026})}
+    if(b>0)for(const[dx,l]of[[-.46,.42],[-.4,.3],[-.16,.62],[-.1,.45]]){const n=Math.round(l*46);for(let i=0;i<n;i++){const q=i/n;add(13,x+dx*U+Math.sin(q*4+dx*9)*U*.012,y+U*.16+q*l*U,U*(.05-q*.022),R(0,6),t+.7+q*.9)}}
+    mist(-22,.52);mist(22,.5);mist(66,.42);h(-46,.4,.105,[4,5,6],.75);h(-60,.22,.125,C,.7);h(48,.33,.13,C,.8);h(12,.4,.125,B,.9);h(0,.17,.2,[6,7,6,7,4],.95);
+    for(const[f,l,z,q]of[[26,.29,.2,1.5],[-24,.35,.17,1.6],[-4,.53,.14,1.75],[62,.45,.15,1.7]]){const a=(b+f)*Math.PI/180;add(12,x+Math.cos(a)*U*l,y+Math.sin(a)*U*l,U*z,R(0,6),t+q)}};
+  const L=W>H;corner(U*(L?.04:-.02),H-U*(L?.02:-.03),-62,0);corner(W-U*(L?.03:-.03),U*(L?.0:-.02),118,.25,L?1:.8);
+  if(L)corner(W-U*.02,H+U*.05,-112,.5)};
+const pop=t=>t<=0?0:t>=1?1:1+2.2*(t-1)**3+1.2*(t-1)**2;
+const grow=()=>{const t=born===null?0:calm.matches?99:(performance.now()-born)/1e3;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);if(born===null||!sheet.complete)return ran=0;
+  cx.lineCap='round';cx.strokeStyle='#7d8a55';for(const{s,t:t0,w}of stems){const e=ease(lim((t-t0)/1.3));if(!e)continue;const mx=mix(s[0],s[2],e),my=mix(s[1],s[3],e),nx=mix(s[2],s[4],e),ny=mix(s[3],s[5],e);cx.lineWidth=w;cx.beginPath();cx.moveTo(s[0],s[1]);cx.quadraticCurveTo(mx,my,mix(mx,nx,e),mix(my,ny,e));cx.stroke()}
+  let live=false;for(const f of parts){const q=(t-f.t)/.55;if(q<1)live=true;const e=pop(q);if(e<=0)continue;const z=f.s*e,leaf=f.k>7&&f.k<11;cx.save();cx.translate(f.x,f.y);cx.rotate(f.r+(1-Math.min(1,e))*1.2);cx.drawImage(sheet,f.k*160,0,160,160,-z/2,leaf?-z:-z/2,z,z);cx.restore()}
+  if(live)requestAnimationFrame(grow);else ran=0};
+// ink: each picture stores where ink lands and when. a small shader runs the clock, with a wet dark edge that spreads and dries
+const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 u;uniform sampler2D m;uniform float t,seed;uniform vec2 a;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 q=(u-.5)*a+.5;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.){gl_FragColor=vec4(0);return;}vec3 k=texture2D(m,q).rgb;
+float g=n(u*90.+seed)*.6+n(u*240.)*.4,age=t-k.r-(g-.5)*.035;float on=smoothstep(0.,.018,age),wet=on*exp(-max(age,0.)*11.);
+float line=k.g*on,bleed=k.b*wet*(.55+.6*g)*.85,dry=line*(.86+.14*g);float o=clamp(max(dry,bleed)+wet*k.g*.35,0.,1.);
+vec3 c=mix(vec3(.255,.325,.604),vec3(.09,.12,.30),clamp(wet*1.3,0.,1.));gl_FragColor=vec4(c*o,o);}`;
+const inks=[],pen=(c,src,seed,cover)=>{const g=c.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!g)return null;const sh=(k,x)=>{const o=g.createShader(k);g.shaderSource(o,x);g.compileShader(o);return o},P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
+  const U=n=>g.getUniformLocation(P,n),o={ok:false,src:'',load(){const f=src();if(f===this.src)return;this.src=f;this.ok=false;const i=new Image(),plain=()=>{this.ok=true;$('gate').classList.remove('gl');$('nm').hidden=true};i.onerror=plain;i.onload=()=>{try{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,i);for(const[k,v]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);this.ok=true;if(!pens)this.draw(clockNow)}catch{plain()}};i.src=f},
+   size(){const w=Math.round(c.clientWidth*D),h=Math.round(c.clientHeight*D);if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h}this.load();if(!pens)this.draw(clockNow)},
+   draw(t){if(!this.ok)return;g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(U('a'),1,1);g.uniform1f(U('seed'),seed);g.uniform1f(U('t'),t*(cover?1:1.18)-(cover?0:.16));g.drawArrays(g.TRIANGLE_STRIP,0,4)}};inks.push(o);return o};
+let pens=0,clockNow=-1,wrote=0,start=0;
+const penA=pen($('art'),()=>W>=H?'img/ink-l.webp':'img/ink-p.webp',3,true),penN=pen($('nm'),()=>'img/ink-n.webp',17,false);if(penN)$('gate').classList.add('gl');
+const LEN=4.3,scribe=()=>{if(!wrote){pens=0;return}const t=(performance.now()-start)/1e3;clockNow=Math.max(-1,(t-1.75)/LEN*1.12);if(!inks.every(i=>i.ok)&&t>1.7&&t<8)start=performance.now()-1700;for(const i of inks)i.draw(clockNow);if(clockNow<1.6)requestAnimationFrame(scribe);else{pens=0;clockNow=9;for(const i of inks)i.draw(9)}};
+// split the small lines into letters so they surface one at a time
+document.querySelectorAll('.names1 p').forEach((e,k)=>{const x=e.textContent;e.style.setProperty('--s',k?'5.3s':'1.9s');e.textContent='';[...x].forEach((c,i)=>{const o=document.createElement('i');o.textContent=c;o.style.setProperty('--n',i);e.append(o)})});
+let later=0,led=0;const guide=()=>document.documentElement.classList.add('guide');
+// write(): play it. write(true): only if nothing has started. write(false,true): show it finished
+self.write=(ifNot,done)=>{if(ifNot&&wrote)return;if(!ifNot&&!done&&wrote)return;wrote=1;const G=$('gate');G.classList.remove('blank');clearTimeout(later);if(done||calm.matches){G.classList.remove('ink');clockNow=9;for(const i of inks)i.draw(9);self.bloom();guide();return}
+  G.classList.add('ink');start=performance.now();led=setTimeout(guide,4600);if(!pens){pens=1;scribe()}later=setTimeout(()=>{self.bloom();later=setTimeout(()=>G.classList.remove('ink'),4200)},4900)};
+self.unwrite=()=>{clearTimeout(led);document.documentElement.classList.remove('guide');clearTimeout(later);wrote=0;clockNow=-1;$('gate').classList.remove('ink');$('gate').classList.add('blank');self.unbloom();for(const i of inks)i.draw(-1)};
+self.bloom=()=>{if(born===null)born=performance.now();if(!ran){ran=1;grow()}};self.unbloom=()=>{born=null;grow()};
+sheet.onload=()=>{if(born!==null&&!ran){born=performance.now();ran=1;grow()}};
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);for(const c of[wr,$('fly')]){c.width=W*D;c.height=H*D}const st=$('st'),sx=st.getContext('2d');st.width=W*D;st.height=H*.62*D;let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<150;i++){sx.fillStyle=rnd()<.2?'#ffe9b8':'#fff';sx.globalAlpha=.35+rnd()*.6;sx.beginPath();sx.arc(rnd()*st.width,rnd()*st.height,(.5+rnd()**3*1.7)*D,0,7);sx.fill()}plant();for(const i of inks)i.size();if(born!==null&&!ran){ran=1;grow()}kick()};
+$('mo').addEventListener('click',()=>{calm.off=!calm.off;$('mo').setAttribute('aria-pressed',calm.off);document.documentElement.classList.toggle('quiet',calm.off);cur=-1;if(calm.off&&wrote)self.write(false,true);count();kick()});$('mo').hidden=mq.matches;mq.addEventListener('change',()=>{$('mo').hidden=mq.matches;cur=-1;kick()});
+// the countdown, to 2pm in Snohomish on the day. with motion paused it moves once a minute and leaves out the seconds
+const DAY=Date.UTC(2027,7,7,21),OVER=Date.UTC(2027,7,8,5),clock=$('clock');let beat=0;
+const count=()=>{clearTimeout(beat);const now=Date.now(),left=Math.max(0,Math.ceil((DAY-now)/1e3));
+  if(!left){clock.hidden=true;$('ch').textContent=now<OVER?'Today we say I do':'We said I do';$('cs').hidden=now>=OVER;if(now<OVER)beat=setTimeout(count,6e4);return}
+  const u=[['Day',Math.floor(left/86400)],['Hour',Math.floor(left/3600)%24],['Minute',Math.floor(left/60)%60]];if(!calm.matches)u.push(['Second',left%60]);
+  if(clock.children.length!==u.length)clock.replaceChildren(...u.map(()=>{const d=document.createElement('div');d.append(document.createElement('b'),document.createElement('span'));return d}));
+  u.forEach(([n,v],i)=>{const[b,l]=clock.children[i].children,x=i&&v<10?'0'+v:''+v;if(b.textContent!==x){const o=document.createElement('span');o.textContent=x;b.replaceChildren(o);b.classList.toggle('tick',b.dataset.on==='1');b.dataset.on='1'}l.textContent=n+(v===1?'':'s')});
+  $('cs').textContent=u[0][1]+' days to go. Saturday, August 7, 2027 at 2pm';beat=setTimeout(count,calm.matches?6e4-now%6e4:1000-now%1000+5)};
+count();document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(beat):count());
+const halt=()=>{cancelAnimationFrame(glideId);glideId=0};for(const e of['wheel','touchstart','keydown'])addEventListener(e,x=>{if(e!=='keydown'||!/^(Enter| |Tab|Shift)$/.test(x.key))halt()},{passive:true});
+$('next').addEventListener('click',()=>{const s=STOPS[at+1];if(!s)return;halt();const y0=scrollY,y1=s[0]*(track.offsetHeight-H)+2,go=y=>scrollTo({top:y,behavior:'instant'}),last=at+1===STOPS.length-1,end=()=>{$('said').textContent=s[1];if(last&&document.activeElement===$('next'))setTimeout(()=>document.querySelector('#t3 .btn').focus({preventScroll:true}),500)};if(calm.matches){go(y1);end();return}
+  const t0=performance.now(),d=2300,step=n=>{const t=lim((n-t0)/d);go(mix(y0,y1,ease(t)));if(t<1)glideId=requestAnimationFrame(step);else{glideId=0;end()}};glideId=requestAnimationFrame(step)});
+addEventListener('resize',size);addEventListener('scroll',kick,{passive:true});document.addEventListener('visibilitychange',kick);size();
+if(!document.documentElement.classList.contains('sealed'))self.write(false,true);
+}
+</script></body></html>
