@@ -84,7 +84,7 @@ function daily() {
 
 function turnOn() {
   ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'daily') ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('daily').timeBased().everyDays(1).atHour(10).create();
+  ScriptApp.newTrigger('daily').timeBased().everyDays(1).atHour(10).inTimezone('America/Los_Angeles').create();
   PropertiesService.getDocumentProperties().setProperty('last', String(Date.now()));
   SpreadsheetApp.getUi().alert('Emails are on. New replies come to ' + me() + ' around 10am each day.');
 }
