@@ -139,7 +139,7 @@ label,legend{font:20px/1.25 Caps,Georgia,serif;display:block;padding:0}label sma
 <div id="more">
 <div><label for="name">Your name</label><input class="in" id="name" autocomplete="name" maxlength="60" aria-required="true"></div>
 <div class="on"><label for="email">Email <small>for updates and your invite</small></label><input class="in" id="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></div>
-<div class="on"><label for="plus">Bringing your significant other? <small>add their name</small></label><input class="in" id="plus" autocomplete="off" maxlength="60"></div>
+<div class="on"><label for="plus">Bringing a plus one? <small>one full name, subject to approval</small></label><input class="in" id="plus" autocomplete="off" maxlength="60"></div>
 <div class="on"><label for="addr">Mailing address <small>so we can mail your invite</small></label><input class="in" id="addr" autocomplete="street-address" maxlength="200"></div>
 <div><label for="note">A note for us</label><input class="in" id="note" autocomplete="off" maxlength="300"></div></div>
 <p id="err" role="alert" hidden></p><div><button class="btn" type="submit" id="send">Send reply</button></div></form>
@@ -198,11 +198,13 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();const a=ans(),v
   if(!a)return oops('Pick Going or Can’t go first.','yes');
   if(!v.name)return oops('Add your name so we know who this is.','name');
   if(a==='yes'&&!/^\S+@\S+\.\S+$/.test(v.email))return oops('Add an email so we can send your invite.','email');
+  if(a==='yes'&&v.plus&&!/\S\s+\S/.test(v.plus))return oops('Add your plus one’s first and last name.','plus');
+  if(a==='yes'&&/[,;&+\/]|\sand\s/i.test(v.plus))return oops('We can take one plus one, so add just one name.','plus');
   if(API){$('send').disabled=true;$('send').textContent='Sending';
     try{const r=await fetch(API,{method:'POST',body:JSON.stringify({status:a,key:myKey(),...v})}).then(r=>r.json());if(r.closed)return oops('Replies are closed now. Please text us instead.');if(!r.ok)throw 0}catch{return oops('That didn’t send. Please try again.')}finally{$('send').disabled=false;$('send').textContent='Send reply'}}
   store('jf-draft','');
   $('dt').textContent=a==='yes'?'See you in Snohomish, '+v.name.split(/\s+/)[0]+'!':'We’ll miss you, '+v.name.split(/\s+/)[0]+'.';
-  $('dp').textContent=a==='yes'?(v.plus?'You and '+v.plus+' are on the list. ':'You’re on the list. ')+'Your official invite is coming between the end of March and mid April.':'Thank you for letting us know. If plans change, you can change your answer until March 31.';
+  $('dp').textContent=a==='yes'?'You’re on the list. '+(v.plus?'We’ll let you know about your plus one, '+v.plus+'. ':'')+'Your official invite is coming between the end of March and mid April.':'Thank you for letting us know. If plans change, you can change your answer until March 31.';
   $('cal').hidden=a==='no';$('pv').hidden=!!API;$('form').hidden=true;$('done').hidden=false;$('post').classList.add('sent');$('reply').scrollIntoView();$('done').focus({preventScroll:true})});
 $('edit').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=false;$('post').classList.remove('sent');$('name').focus({preventScroll:true})});
 }

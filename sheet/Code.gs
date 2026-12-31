@@ -5,7 +5,7 @@
  */
 const SITE = 'https://jennyandfitz.com/';
 const FROM = 'Jenny & Fitz';
-const COL = { received: 1, reply: 2, name: 3, plus: 4, people: 5, email: 6, address: 7, note: 8, table: 9, key: 10, sent: 11 };
+const COL = { received: 1, reply: 2, name: 3, plus: 4, people: 5, email: 6, address: 7, note: 8, plusOk: 9, table: 10, key: 11, sent: 12 };
 const MAX_ROWS = 600;      // stops a bot from filling the sheet
 const KEEP_BACK = 10;      // emails held back each day for the couple's own summary
 
@@ -42,10 +42,11 @@ function doPost(e) {
       if (row > MAX_ROWS) return out({ ok: false });
       if (row > sh.getMaxRows()) sh.insertRowAfter(sh.getMaxRows());
     }
-    // the table number (column I) belongs to the couple, so it is never touched
+    // columns I and J (plus one approved, table) belong to the couple. a different plus one needs a new yes
+    if (!first && String(sh.getRange(row, COL.plus).getValue()).trim() !== (r.going ? r.plus : '')) sh.getRange(row, COL.plusOk).setValue('');
     sh.getRange(row, 1, 1, 8).setValues([[
       new Date(), r.going ? 'Going' : "Can't go", safe(r.name), r.going ? safe(r.plus) : '',
-      '=IF(B' + row + '="Going",IF(D' + row + '="",1,2),0)',
+      '=IF(B' + row + '="Going",IF(OR(D' + row + '="",I' + row + '="no"),1,2),0)',
       r.going ? safe(r.email) : '', r.going ? safe(r.address) : '', safe(r.note)
     ]]);
     sh.getRange(row, COL.key).setValue("'" + r.key);
@@ -100,12 +101,12 @@ function sendGuest(to, r, bcc) {
   const google = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Jenny & Fitzpatrick’s wedding')
     + '&dates=20270807T140000/20270807T220000&ctz=America/Los_Angeles&location=' + encodeURIComponent('Snohomish, WA') + '&details=' + encodeURIComponent('Details and replies: ' + SITE);
   const file = SITE + 'jenny-and-fitz.ics';
-  const who = r.name.split(/\s+/)[0], names = r.plus ? r.name + ' and ' + r.plus : r.name;
+  const who = r.name.split(/\s+/)[0], pending = r.plus ? r.plus + ' (we’ll confirm)' : '';
   const place = r.address && !/:\/\/|www\.|\.(com|net|org|io|co)\b/i.test(r.address) ? r.address : ''; // an address, never a link
-  const hello = 'We’re so happy ' + (r.plus ? 'you and ' + r.plus : 'you') + ' can come. Thank you for saving our day.';
+  const hello = 'We’re so happy you can come. Thank you for saving our day.' + (r.plus ? ' We’ll let you know about your plus one soon.' : '');
   const next = 'Your official invite, with all the details, is coming between the end of March and mid April.';
   const fix = 'If anything looks off or your plans change, just reply to this email.';
-  const text = 'Hi ' + who + ',\n\n' + hello + '\n\nSaturday, August 7, 2027\n2pm to 10pm, Snohomish, WA\n\nComing: ' + names
+  const text = 'Hi ' + who + ',\n\n' + hello + '\n\nSaturday, August 7, 2027\n2pm to 10pm, Snohomish, WA\n\nComing: ' + r.name + (pending ? '\nPlus one: ' + pending : '')
     + (place ? '\nMailing your invite to: ' + place : '') + '\n\n' + next + '\n\nAdd it to Google Calendar: ' + google + '\nApple or Outlook: ' + file
     + '\n\n' + fix + '\n\nWith love,\nJenny & Fitz\n' + SITE;
   const row = (k, v) => '<tr><td style="padding:3px 16px 3px 0;color:#5a6690;vertical-align:top;white-space:nowrap">' + k + '</td><td style="padding:3px 0">' + esc(v) + '</td></tr>';
@@ -115,7 +116,7 @@ function sendGuest(to, r, bcc) {
     + '<div style="padding:30px 30px 34px"><h1 style="margin:0 0 18px;font:italic 36px/1.15 Georgia,serif;color:#41539a">You’re on the list!</h1>'
     + '<p style="margin:0 0 16px">Hi ' + esc(who) + ',</p><p style="margin:0 0 22px">' + esc(hello) + '</p>'
     + '<div style="border-top:2px dashed #a9b8dc;border-bottom:2px dashed #a9b8dc;padding:18px 0;margin:0 0 22px"><p style="margin:0 0 12px;font-size:20px;line-height:1.4">Saturday, August 7, 2027<br>2pm to 10pm, Snohomish, WA</p>'
-    + '<table role="presentation" cellpadding="0" cellspacing="0" style="font:16px/1.5 Georgia,serif;color:#263257">' + row('Coming', names) + (place ? row('Invite goes to', place) : '') + '</table></div>'
+    + '<table role="presentation" cellpadding="0" cellspacing="0" style="font:16px/1.5 Georgia,serif;color:#263257">' + row('Coming', r.name) + (pending ? row('Plus one', pending) : '') + (place ? row('Invite goes to', place) : '') + '</table></div>'
     + '<p style="margin:0 0 10px">Add it to your calendar:</p>' + button(google, 'Google Calendar') + button(file, 'Apple or Outlook')
     + '<p style="margin:12px 0 16px">' + next + '</p><p style="margin:0 0 22px">' + fix + '</p>'
     + '<p style="margin:0">With love,</p><p style="margin:0;font:italic 30px/1.3 Georgia,serif;color:#41539a">Jenny &amp; Fitz</p></div></div></div>';
@@ -139,7 +140,7 @@ function setting(name) {
 function isOpen() { return setting('Taking replies').toLowerCase() !== 'no'; }
 function tab(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
 function me() { return Session.getEffectiveUser().getEmail(); }
-function line(r) { return (r.going ? 'Going: ' : "Can't go: ") + r.name + (r.going && r.plus ? ' + ' + r.plus : '') + (r.note ? '\n   "' + r.note + '"' : ''); }
+function line(r) { return (r.going ? 'Going: ' : "Can't go: ") + r.name + (r.going && r.plus ? ' + plus one ' + r.plus + ' (needs your OK)' : '') + (r.note ? '\n   "' + r.note + '"' : ''); }
 function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n); }
 function safe(s) { return /^[=+\-@']/.test(s) || /^[\d\/.:,\s$%-]+$/.test(s) && s ? "'" + s : s; } // text stays text, never a formula or a date
 function isEmail(s) { return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s); }
