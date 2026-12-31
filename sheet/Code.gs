@@ -56,7 +56,9 @@ function doPost(e) {
   try {
     const cell = tab('Replies').getRange(row, COL.sent), stamp = String(cell.getValue());
     if (r.going && !stamp && MailApp.getRemainingDailyQuota() > KEEP_BACK) {
-      sendGuest(r.email, r);
+      // the couple get a hidden copy. if many replies land in one day, guests' emails come first
+      const copy = setting('Copy us on confirmations') !== 'no' && MailApp.getRemainingDailyQuota() > 40;
+      sendGuest(r.email, r, copy ? me() : '');
       cell.setValue('yes');
     }
     if (setting('Email us replies') === 'every reply' && MailApp.getRemainingDailyQuota() > 0) {
@@ -90,24 +92,36 @@ function turnOn() {
 }
 
 function sample() {
-  sendGuest(me(), { name: 'Sample Guest', plus: '' });
+  sendGuest(me(), { name: 'Sample Guest', plus: 'Their Person', address: '123 Main St, Snohomish, WA 98290' });
   SpreadsheetApp.getUi().alert('Sent to ' + me());
 }
 
-function sendGuest(to, r) {
-  const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Jenny & Fitzpatrick’s wedding')
-    + '&dates=20270807T140000/20270807T220000&ctz=America/Los_Angeles&location=' + encodeURIComponent('Snohomish, WA');
-  const who = r.name.split(/\s+/)[0], pair = r.plus ? 'You and ' + r.plus + ' are' : 'You’re';
-  const text = 'Hi ' + who + ',\n\n' + pair + ' on the list for our wedding! Save the date: Saturday, August 7, 2027, 2pm to 10pm in Snohomish, WA.\n\n'
-    + 'Your official invite with all the details is coming between the end of March and mid April.\n\nAdd it to your calendar: ' + cal
-    + '\n\nPlans changed? Just reply to this email.\n\nLove,\nJenny & Fitz';
-  const html = '<div style="background:#9fb6dc;padding:28px 12px"><div style="max-width:480px;margin:auto;background:#fffaf1;border-radius:4px;padding:36px 30px;color:#263257;font:17px/1.6 Georgia,serif">'
-    + '<p style="margin:0;font-size:15px">Save the date</p><h1 style="margin:4px 0 6px;font:italic 38px/1.1 Georgia,serif;color:#41539a">Jenny &amp; Fitzpatrick</h1>'
-    + '<p style="margin:0 0 20px;padding-bottom:20px;border-bottom:2px dashed #a9b8dc">Saturday, August 7, 2027<br>2pm to 10pm, Snohomish, WA</p>'
-    + '<p>Hi ' + esc(who) + ',</p><p>' + esc(pair) + ' on the list! Your official invite with all the details is coming between the end of March and mid April.</p>'
-    + '<p style="margin:26px 0"><a href="' + esc(cal) + '" style="background:#41539a;color:#ffffff;text-decoration:none;padding:13px 22px;border-radius:3px;display:inline-block">Add to Google Calendar</a></p>'
-    + '<p>Plans changed? Just reply to this email.</p><p style="margin-bottom:0">Love,<br>Jenny &amp; Fitz</p></div></div>';
-  MailApp.sendEmail({ to: to, name: FROM, subject: 'You’re on the list! Save the date: August 7, 2027', body: text, htmlBody: html });
+function sendGuest(to, r, bcc) {
+  const google = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Jenny & Fitzpatrick’s wedding')
+    + '&dates=20270807T140000/20270807T220000&ctz=America/Los_Angeles&location=' + encodeURIComponent('Snohomish, WA') + '&details=' + encodeURIComponent('Details and replies: ' + SITE);
+  const file = SITE + 'jenny-and-fitz.ics';
+  const who = r.name.split(/\s+/)[0], names = r.plus ? r.name + ' and ' + r.plus : r.name;
+  const place = r.address && !/:\/\/|www\.|\.(com|net|org|io|co)\b/i.test(r.address) ? r.address : ''; // an address, never a link
+  const hello = 'We’re so happy ' + (r.plus ? 'you and ' + r.plus : 'you') + ' can come. Thank you for saving our day.';
+  const next = 'Your official invite, with all the details, is coming between the end of March and mid April.';
+  const fix = 'If anything looks off or your plans change, just reply to this email.';
+  const text = 'Hi ' + who + ',\n\n' + hello + '\n\nSaturday, August 7, 2027\n2pm to 10pm, Snohomish, WA\n\nComing: ' + names
+    + (place ? '\nMailing your invite to: ' + place : '') + '\n\n' + next + '\n\nAdd it to Google Calendar: ' + google + '\nApple or Outlook: ' + file
+    + '\n\n' + fix + '\n\nWith love,\nJenny & Fitz\n' + SITE;
+  const row = (k, v) => '<tr><td style="padding:3px 16px 3px 0;color:#5a6690;vertical-align:top;white-space:nowrap">' + k + '</td><td style="padding:3px 0">' + esc(v) + '</td></tr>';
+  const button = (url, label) => '<a href="' + esc(url) + '" style="background:#41539a;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:3px;display:inline-block;margin:0 8px 10px 0">' + label + '</a>';
+  const html = '<div style="background:#9fb6dc;padding:28px 12px"><div style="max-width:520px;margin:auto;background:#fffaf1;border-radius:4px;overflow:hidden;color:#263257;font:17px/1.6 Georgia,serif">'
+    + '<img src="' + SITE + 'email.jpg" width="520" alt="Jenny and Fitz smiling on the beach" style="display:block;width:100%;height:auto;border:0">'
+    + '<div style="padding:30px 30px 34px"><h1 style="margin:0 0 18px;font:italic 36px/1.15 Georgia,serif;color:#41539a">You’re on the list!</h1>'
+    + '<p style="margin:0 0 16px">Hi ' + esc(who) + ',</p><p style="margin:0 0 22px">' + esc(hello) + '</p>'
+    + '<div style="border-top:2px dashed #a9b8dc;border-bottom:2px dashed #a9b8dc;padding:18px 0;margin:0 0 22px"><p style="margin:0 0 12px;font-size:20px;line-height:1.4">Saturday, August 7, 2027<br>2pm to 10pm, Snohomish, WA</p>'
+    + '<table role="presentation" cellpadding="0" cellspacing="0" style="font:16px/1.5 Georgia,serif;color:#263257">' + row('Coming', names) + (place ? row('Invite goes to', place) : '') + '</table></div>'
+    + button(google, 'Google Calendar') + button(file, 'Apple or Outlook')
+    + '<p style="margin:12px 0 16px">' + next + '</p><p style="margin:0 0 22px">' + fix + '</p>'
+    + '<p style="margin:0">With love,</p><p style="margin:0;font:italic 30px/1.3 Georgia,serif;color:#41539a">Jenny &amp; Fitz</p></div></div></div>';
+  const mail = { to: to, name: FROM, subject: 'You’re on the list! Save the date: August 7, 2027', body: text, htmlBody: html };
+  if (bcc) mail.bcc = bcc;
+  MailApp.sendEmail(mail);
 }
 
 function findRow(sh, r) {

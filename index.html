@@ -33,15 +33,15 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 .front{inset:0;width:100%;height:100%;z-index:2}
 .flap{inset:0 0 auto;height:62%;transform-origin:50% 0;transition:transform .6s cubic-bezier(.5,0,.4,1),z-index 0s .3s;z-index:3;filter:drop-shadow(0 4px 5px #1a234855)}.flap i{position:absolute;inset:0;background:linear-gradient(#8aa4d5,#9bb2de);clip-path:polygon(0 0,100% 0,53% 96%,50% 100%,47% 96%)}
 #seal{all:unset;position:absolute;cursor:pointer;z-index:4;left:50%;top:60%;width:27%;translate:-50% -50%;border-radius:50%;transition:opacity .3s,transform .35s}#seal:hover{transform:scale(1.04)}#seal:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.hint{top:calc(100% + 26px);left:0;right:0;text-align:center;font:24px/1.2 Caps,Georgia,serif;transition:opacity .2s}
+.hint{top:calc(100% + 26px);left:0;right:0;text-align:center;font:24px/1.2 Caps,Georgia,serif;transition:opacity .2s}.hint b{display:block;font-size:clamp(36px,9.4vw,54px);line-height:1.1;margin-bottom:10px;color:var(--ink)}
 #skip{position:absolute;right:20px;bottom:14px}
 .open #seal{opacity:0;transform:scale(1.25) rotate(8deg);pointer-events:none}.open .hint,.open #skip{opacity:0}.open .flap{transform:rotateX(178deg);z-index:0}.open .letter{transform:translateY(-74%)}.open #env{opacity:0;pointer-events:none}.open .e{animation:down 1s 1.35s cubic-bezier(.6,0,.9,.5) forwards}@keyframes down{to{transform:translateY(60vh)}}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 .sealed #cue,.sealed #tools{opacity:0}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('jf-open'))document.documentElement.classList.add('sealed')}catch{document.documentElement.classList.add('sealed')}</script>
-<div id="env" role="dialog" aria-label="A sealed envelope"><div class="e"><div class="back"></div><div class="letter" aria-hidden="true"></div><svg class="front" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 71 56 142 0V100H0Z" fill="#849ed1"/><path d="M0 100 71 47 142 100Z" fill="#91a9d8"/><path d="M0 100 66 51Q71 47 76 51L142 100" fill="none" stroke="#6f8ac2" stroke-width=".5"/></svg><div class="flap"><i></i></div>
-<button id="seal" type="button" aria-label="Open the envelope"><img src="img/seal.webp" alt="" width="420" height="420"></button><p class="hint" aria-hidden="true">Tap the seal to open</p></div><button class="link" id="skip" type="button">Skip</button></div>
+<div id="env" role="dialog" aria-label="A letter from Jenny and Fitz"><div class="e"><div class="back"></div><div class="letter" aria-hidden="true"></div><svg class="front" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 71 56 142 0V100H0Z" fill="#849ed1"/><path d="M0 100 71 47 142 100Z" fill="#91a9d8"/><path d="M0 100 66 51Q71 47 76 51L142 100" fill="none" stroke="#6f8ac2" stroke-width=".5"/></svg><div class="flap"><i></i></div>
+<button id="seal" type="button" aria-label="Open the envelope"><img src="img/seal.webp" alt="" width="420" height="420"></button><p class="hint" aria-hidden="true"><b class="names">With love, Jenny &amp; Fitz</b>Tap the seal to open</p></div><button class="link" id="skip" type="button">Skip</button></div>
 
 <style>
 /* the walk in: paper frames stand one behind the other and the scroll moves you through them */
@@ -70,6 +70,7 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 .ink #cue{animation:rise .8s 6.4s both}
 .names1{inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px 9svh;gap:1.6svh;font:clamp(20px,2.6svh,36px)/1.25 Caps,Georgia,serif}
 .names1 b{font-size:min(23.5vw,21svh,300px);line-height:.82;color:var(--del);padding:.09em .1em .12em}.names1 b span{display:block}
+.names1 .say{max-width:21em;text-wrap:balance}.when{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .6em}.ht{width:1.15em;height:1.05em;color:var(--del);flex:none}.ht path{stroke-dasharray:1}.ink .ht path{animation:heart 1.1s 5.7s ease-in-out both}@keyframes heart{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
 #cue{left:0;right:0;bottom:max(24px,3.4svh);text-align:center;font:italic 16.5px Letter,Georgia,serif}#cue::after{content:"";display:block;width:0;height:34px;margin:8px auto 0;border-left:3px dashed var(--del);animation:sew 1.6s steps(5) infinite}@keyframes sew{from{clip-path:inset(0 0 100%)}}
 /* the way on: a labelled button that also walks you there, and a stitched thread that shows how far you are */
 #next{all:unset;position:absolute;box-sizing:border-box;cursor:pointer;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:54px;padding:4px 20px 3px 24px;border-radius:30px;background:#fffdf8;color:var(--ink);font:21px/1.1 Caps,Georgia,serif;white-space:nowrap;box-shadow:0 0 0 2px var(--del),0 8px 20px -6px #1a2348aa;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
@@ -79,22 +80,22 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 #thread::before,#thread b{content:"";position:absolute;left:6.5px;width:3px;top:10px;bottom:10px;background:repeating-linear-gradient(#a9b8dc 0 7px,#0000 7px 12px)}#thread b{bottom:auto;height:calc(var(--p,0)*(100% - 20px));background:repeating-linear-gradient(var(--del) 0 7px,#0000 7px 12px)}
 #thread i{position:absolute;left:-9px;top:calc(10px + var(--p,0)*(100% - 20px) - 17px);width:34px;height:34px;background:url(img/sprites.webp) -34px 0/476px 34px;filter:drop-shadow(0 2px 3px #1a234888)}
 @media(max-height:480px){#thread{height:58svh}#next{min-height:46px;bottom:10px;font-size:18px}}
-#scrap{--w:min(86vw,440px,60svh);left:50%;top:50%;width:var(--w);aspect-ratio:900/1150;margin:calc(var(--w)*-.64) 0 0 calc(var(--w)/-2);background:url(img/note.webp) center/100% 100%;display:grid;align-content:center;gap:1.1em;padding:calc(var(--w)*.09) calc(var(--w)*.13) calc(var(--w)*.08);font-size:clamp(14.5px,2.1svh,17.5px);line-height:1.55;visibility:hidden}#scrap h2{font-size:clamp(30px,5svh,42px)}
-.step{left:0;right:0;top:min(11svh,90px);padding:0 24px;text-align:center;visibility:hidden;font-size:18px;color:var(--ink)}.step h2{font-size:clamp(46px,8.4vw,108px);line-height:.98;margin-bottom:.16em}.step.lit{color:#fff}
+#scrap{--w:min(86vw,440px,60svh);left:50%;top:50%;width:var(--w);aspect-ratio:900/1150;margin:calc(var(--w)*-.64) 0 0 calc(var(--w)/-2);background:url(img/note.webp) center/100% 100%;display:grid;align-content:center;gap:1.1em;padding:calc(var(--w)*.09) calc(var(--w)*.13) calc(var(--w)*.08);font-size:clamp(14.5px,2.1svh,17.5px);line-height:1.55;visibility:hidden}@media(max-width:600px){#scrap{gap:.8em}#scrap .sig{font-size:25px;margin-top:-.15em}}#scrap h2{font-size:clamp(30px,5svh,42px)}.sig{font-size:clamp(27px,4.4svh,38px);line-height:1.1;color:var(--del);white-space:nowrap}.sig .ht{width:.62em;height:.56em;vertical-align:.02em}
+.step{left:0;right:0;top:min(11svh,90px);padding:0 24px;text-align:center;visibility:hidden;font-size:18px;color:var(--ink)}.step h2{font-size:clamp(46px,8.4vw,108px);line-height:.98;margin-bottom:.16em}.step.lit{color:#fff}#t1 .clock{justify-content:center;margin:min(3svh,24px) 0}@media(max-width:380px){#t1 .clock{gap:5px}#t1 .clock div{width:59px;font-size:14.5px}#t1 .clock b{font-size:35px}}@media(max-height:560px){#t1 .clock{display:none}#t1 .btn{margin-top:12px}}
 .ph{--w:min(54vw,31svh,400px);left:50%;top:50%;width:var(--w);max-width:none;margin:calc(var(--w)*-.61) 0 0 calc(var(--w)/-2);visibility:hidden}@media(min-aspect-ratio:1){.ph{--w:min(31vw,56svh,460px)}}
 #fly{inset:0;width:100%;height:100%;pointer-events:none}
-#tools{position:fixed;z-index:9;right:16px;top:max(14px,env(safe-area-inset-top));display:flex;gap:8px;transition:opacity .3s,visibility .3s}#tools.off{opacity:0;visibility:hidden}#tools .btn{min-height:46px;padding:3px 20px 0;background:var(--paper);color:var(--ink)}#tools .btn:hover{background:#fff}#tools #mo{padding:0;width:46px}#mo .pl,#mo[aria-pressed=true] .pa{display:none}#mo[aria-pressed=true] .pl{display:block}.quiet #cue::after{animation:none}
+#tools{position:fixed;z-index:9;right:16px;top:max(14px,env(safe-area-inset-top));display:flex;gap:8px;transition:opacity .3s,visibility .3s}#tools.off{opacity:0;visibility:hidden}#tools .btn{min-height:46px;padding:3px 20px 0;background:var(--paper);color:var(--ink)}#tools .btn:hover{background:#fff}#tools #mo{padding:0;width:46px}@media(max-width:380px){#tools{right:10px;gap:6px}#tools .btn{padding-inline:13px;font-size:19px}}#mo .pl,#mo[aria-pressed=true] .pa{display:none}#mo[aria-pressed=true] .pl{display:block}.quiet #cue::after{animation:none}
 @media(min-aspect-ratio:1){#md{bottom:min(-3svh,40svh - 35vw)}}@media(max-width:600px){#cue{left:56%}}@media(max-height:560px){#scrap{--w:62vw;aspect-ratio:1.9;margin-top:-17vw;padding:30px 60px 24px}#cue{display:none}.step{top:6svh}}
 </style>
-<main><div class="sr"><h1 id="top" tabindex="-1">Jenny &amp; Fitzpatrick are getting married</h1><p>Save the date for the wedding of Jenny and Fitzpatrick on Saturday, August 7, 2027, from 2pm until 10pm in Snohomish, Washington. Official invites with all the details go out between the end of March and mid April.</p><p>We’re making it official! You’ve all played a special part in our story, whether you know it or not. We feel so lucky to have you in our lives and couldn’t imagine our big day without you.</p><p>Three photos of Jenny and Fitzpatrick on a beach after getting engaged: smiling with her ring, cheek to cheek, and laughing as he kisses her head.</p></div>
-<div id="tools"><button class="btn" id="mo" type="button" aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="pa" d="M5 3h3.5v14H5zM11.500 3H15v14h-3.500z"/><path class="pl" d="M5 3l12 7-12 7z"/></svg></button><a class="btn" id="rs" href="#reply">Reply</a></div>
+<main><div class="sr"><h1 id="top" tabindex="-1">Jenny &amp; Fitzpatrick: save the date</h1><p>Dear family and friends, we’re getting married! Please save the date and come celebrate with us. With all our love, Jenny and Fitzpatrick.</p><p>Saturday, August 7, 2027, from 2pm until 10pm in Snohomish, Washington. Official invites with all the details go out between the end of March and mid April.</p><p>We’re making it official! You’ve all played a special part in our story, whether you know it or not. We feel so lucky to have you in our lives and couldn’t imagine our big day without you.</p><p>Three photos of us on the beach after getting engaged: smiling with the ring, cheek to cheek, and laughing after a kiss.</p></div>
+<div id="tools"><button class="btn" id="mo" type="button" aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="pa" d="M5 3h3.5v14H5zM11.500 3H15v14h-3.500z"/><path class="pl" d="M5 3l12 7-12 7z"/></svg></button><button class="btn save" type="button">Save the date</button><a class="btn" id="rs" href="#reply">Reply</a></div>
 <section id="track" aria-label="The invitation"><div id="stage">
 <div class="sky" id="s1"></div><div class="sky" id="s2"></div><div class="sky" id="s3"><canvas id="st"></canvas></div><div id="sun"></div>
 <div class="land" id="mt"><img src="img/mt.webp" alt=""><img class="n" src="img/mtn.webp" alt=""></div>
 <div class="land" id="hl"><img src="img/hl.webp" alt=""><img class="n" src="img/hln.webp" alt=""></div>
 <div class="land" id="fd"><img src="img/fd.webp" alt=""><img class="n" src="img/fdn.webp" alt=""></div>
 <div id="warm"></div>
-<div class="step" id="t1" aria-hidden="true"><h2>Saturday, August 7</h2><p>2027, starting at 2pm</p></div>
+<div class="step" id="t1"><h2 aria-hidden="true">Saturday, August 7</h2><p aria-hidden="true">2027, starting at 2pm</p><div class="clock" aria-hidden="true"></div><button class="btn save" type="button">Add to my calendar</button></div>
 <div class="step" id="t2" aria-hidden="true"><h2>Snohomish, Washington</h2><p>Venue details will come with your official invite.</p></div>
 <div class="step lit" id="t3"><h2 aria-hidden="true">Until 10pm</h2><p aria-hidden="true" style="margin-bottom:20px">Stay for the fireflies.</p><a class="btn" href="#reply">Send your reply</a></div>
 <div class="land" id="md"><img src="img/md.webp" alt=""><img class="n" src="img/mdn.webp" alt=""></div>
@@ -103,11 +104,11 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 <img class="ff" id="g2" src="img/f2.webp" alt="" style="right:-30%">
 <picture><source media="(min-aspect-ratio:1)" srcset="img/b-l.webp"><img class="fr" id="fb" src="img/b-p.webp" alt=""></picture>
 <picture><source media="(min-aspect-ratio:1)" srcset="img/a-l.webp"><img class="fr" id="fa" src="img/a-p.webp" alt=""></picture>
-<div id="scrap" aria-hidden="true"><h2>We’re making it official!</h2><p>You’ve all played a special part in our story, whether you know it or not. We feel so lucky to have you in our lives and couldn’t imagine our big day without you.</p></div>
+<div id="scrap" aria-hidden="true"><h2>We’re making it official!</h2><p>You’ve all played a special part in our story, whether you know it or not. We feel so lucky to have you in our lives and couldn’t imagine our big day without you.</p><p class="names sig">Love, Jenny &amp; Fitz <svg class="ht" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 33C9 25 3 18 4 10.500 5 3 15 1 19.500 11 23 1 34 1.500 36 9.500 37.500 17 29 26 18.500 33.500"/></svg></p></div>
 <img class="ph" id="p1" src="img/p1.webp" alt=""><img class="ph" id="p2" src="img/p2.webp" alt=""><img class="ph" id="p3" src="img/p3.webp" alt="">
 <img class="ff" id="g1" src="img/f1.webp" alt="" style="left:-34%">
 <div class="gate blank" id="gate"><picture><source media="(min-aspect-ratio:1)" srcset="img/v-l.webp"><img class="v" src="img/v-p.webp" alt=""></picture><div id="sheet" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="art" aria-hidden="true"></canvas><canvas id="wr"></canvas>
-<div class="names1" aria-hidden="true"><p>Save the date for the wedding of</p><b><span>Jenny &amp;</span><span>Fitzpatrick</span><canvas id="nm"></canvas></b><p>August 7, 2027</p></div></div>
+<div class="names1" aria-hidden="true"><p>Dear family and friends,</p><p class="say">We’re getting married! Please save the date and come celebrate with us.</p><p>With all our love,</p><b><span>Jenny &amp;</span><span>Fitzpatrick</span><canvas id="nm"></canvas></b><div class="when"><p class="late">August 7, 2027</p><svg class="ht" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 33C9 25 3 18 4 10.500 5 3 15 1 19.500 11 23 1 34 1.500 36 9.500 37.500 17 29 26 18.500 33.500"/></svg><p class="late" id="togo"></p></div></div></div>
 <div id="thread" aria-hidden="true"><b></b><i></i></div>
 <button id="next" type="button"><span id="nl">Scroll or tap</span><svg viewBox="0 0 20 24" width="20" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v19M2.500 13.500 10 21l7.500-7.500"/></svg></button><span class="sr" id="said" role="status"></span>
 </div></section>
@@ -125,11 +126,11 @@ label,legend{font:20px/1.25 Caps,Georgia,serif;display:block;padding:0}label sma
 #more{display:grid;gap:22px}#err{color:#8c1f3f}
 .mark{position:relative;justify-self:end;width:132px}.mark .stamp{padding:8px;--m:radial-gradient(circle 3.4px,#0000 96%,#000) -6px -6px/12px 12px round,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;-webkit-mask:var(--m);mask:var(--m)}.mark .stamp>div{padding:0;background:#cfdcf1}.mark .stamp img{position:absolute;left:8%;top:9%;width:84%}
 #pm{position:absolute;width:210px;max-width:none;left:-112px;top:26px;opacity:0;transform:rotate(-11deg)}.sent #pm{opacity:.85;animation:slam .4s .15s cubic-bezier(.2,1.3,.4,1) both}@keyframes slam{from{opacity:0;transform:rotate(-24deg) scale(1.9)}}
+.pic{width:100%;border:9px solid #fff;box-shadow:0 7px 16px -5px #1a234877}
 .addr{font:23px/1.2 Caps,Georgia,serif}.addr p{border-bottom:1.5px solid #7f8fbd;padding:12px 0 5px}.addr .names{font-size:40px;line-height:1;color:var(--del);padding-bottom:2px}
 #done{display:grid;gap:16px;align-content:center;justify-items:start;min-height:280px}#done h3{font:clamp(34px,5vw,46px)/1.05 Caps,Georgia,serif}.sent #done{animation:rise .7s .3s both}#done .row{display:flex;flex-wrap:wrap;gap:4px 26px}
-@media(max-width:799px){.right{order:-1;padding-bottom:26px;gap:0}.addr{margin-top:-104px;padding-right:150px;min-height:128px;display:grid;align-content:end}.addr p:nth-child(n+3){display:none}.mark{width:104px}#pm{width:150px;left:-58px;top:62px}}
-@media(max-width:380px){.addr .names{font-size:32px}.addr{font-size:20px;padding-right:128px}}
-@media(min-width:800px){.post{grid-template-columns:1.35fr 1fr;padding:44px 46px}.left{padding-right:46px;border-right:1.5px solid #b9c4e0}.right{padding-left:46px}.mark{width:158px}}
+@media(max-width:799px){.right{order:-1;display:block;position:relative;margin-bottom:30px}.addr{display:none}.mark{position:absolute;right:-8px;bottom:-14px;width:78px}.mark .stamp{padding:6px}#pm{width:150px;left:-74px;top:14px}}
+@media(min-width:800px){.post{grid-template-columns:1.35fr 1fr;padding:44px 46px}.left{padding-right:46px;border-right:1.5px solid #b9c4e0}.right{padding-left:46px;grid-template-columns:1fr auto;align-items:end}.pic{grid-column:1/-1;order:-1;align-self:start}.mark{grid-column:2;width:132px;margin-top:-64px}.addr{grid-column:1/-1}}
 </style>
 <section class="reply" id="reply"><img class="strip" src="img/strip.webp" alt=""><img class="bl b1" src="img/corner.webp" alt=""><div class="wrap"><h2>Can you make it?</h2><p class="lead">This is our save the date. Let us know by March 31 if you can come, and where to send your official invite. Those go out between the end of March and mid April.</p>
 <div class="post" id="post"><div class="left">
@@ -142,22 +143,29 @@ label,legend{font:20px/1.25 Caps,Georgia,serif;display:block;padding:0}label sma
 <div class="on"><label for="addr">Mailing address <small>so we can mail your invite</small></label><input class="in" id="addr" autocomplete="street-address" maxlength="200"></div>
 <div><label for="note">A note for us</label><input class="in" id="note" autocomplete="off" maxlength="300"></div></div>
 <p id="err" role="alert" hidden></p><div><button class="btn" type="submit" id="send">Send reply</button></div></form>
-<div id="done" role="status" tabindex="-1" hidden><h3 id="dt"></h3><p id="dp"></p><p id="pv"><i>This is a preview, so nothing was sent or saved.</i></p><div class="row"><a class="link" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a><button class="link" id="edit" type="button">Change my answer</button></div></div>
+<div id="done" role="status" tabindex="-1" hidden><h3 id="dt"></h3><p id="dp"></p><p id="pv"><i>This is a preview, so nothing was sent or saved.</i></p><div class="row"><button class="link save" id="cal" type="button">Add to my calendar</button><button class="link" id="edit" type="button">Change my answer</button></div></div>
 </div>
-<div class="right" aria-hidden="true"><div class="mark"><div class="shadow"><div class="stamp"><div><img src="img/bloom.webp" alt=""></div></div></div>
+<div class="right"><img class="pic" src="img/card.webp" width="1000" height="667" loading="lazy" alt="Jenny and Fitz smiling on the beach, Jenny showing her ring"><div class="mark" aria-hidden="true"><div class="shadow"><div class="stamp"><div><img src="img/bloom.webp" alt=""></div></div></div>
 <svg id="pm" viewBox="0 0 210 100" fill="none" stroke="#263257" stroke-width="2"><circle cx="52" cy="50" r="44"/><circle cx="52" cy="50" r="30"/><path d="M98 26q14-9 28 0t28 0 28 0 24 0M100 42q14-9 28 0t28 0 28 0 24 0M100 58q14-9 28 0t28 0 28 0 24 0M98 74q14-9 28 0t28 0 28 0 24 0"/><g fill="#263257" stroke="none" font-family="Caps,Georgia,serif" text-anchor="middle"><text x="52" y="48" font-size="15">AUG 7</text><text x="52" y="63" font-size="15">2027</text><path id="arc" d="M16 52A36 36 0 0 1 88 52" fill="none"/><text font-size="11"><textPath href="#arc" startOffset="50%">SNOHOMISH, WA</textPath></text></g></svg></div>
-<div class="addr"><p class="names">Jenny &amp; Fitzpatrick</p><p>Snohomish, WA</p><p id="from">&nbsp;</p></div></div>
+<div class="addr" aria-hidden="true"><p class="names">Jenny &amp; Fitzpatrick</p><p>Snohomish, WA</p><p id="from">&nbsp;</p></div></div>
 </div></div></section></main>
 
 <style>
-footer{position:relative;background:var(--del);color:#fff;overflow:hidden}footer .wrap{display:grid;gap:14px;padding:64px 0 56px;position:relative}
-#count{position:relative;z-index:1}#count h2{font-size:clamp(34px,5vw,52px);margin-bottom:18px}#clock{display:flex;gap:clamp(8px,1.6vw,16px)}
-#clock div{width:clamp(70px,19.5vw,124px);padding:14px 4px 9px;text-align:center;background:repeating-linear-gradient(90deg,var(--del) 0 7px,#0000 7px 12px) 50% 58px/calc(100% - 20px) 2px no-repeat,var(--paper);color:var(--del);border-radius:3px;box-shadow:0 9px 18px -7px #10183acc;font:17px/1.2 Caps,Georgia,serif}
-#clock b{display:block;height:48px;margin-bottom:7px;font:400 clamp(40px,11vw,46px)/46px Caps,Georgia,serif;overflow:hidden}#clock b span{display:block}#clock b.tick span{animation:tick .3s ease-out}@keyframes tick{from{transform:translateY(-45%);opacity:0}}.quiet #clock b span{animation:none}
-@media(min-width:700px){#clock div{padding:18px 6px 12px;background-position:50% 92px,0 0;font-size:20px}#clock b{height:78px;font-size:74px;line-height:76px;margin-bottom:10px}}
-footer img{position:absolute;right:-60px;bottom:-190px;width:min(56vw,480px);max-width:none;transform:rotate(8deg)}footer .links{display:grid;justify-items:start;position:relative}
+footer{position:relative;background:var(--del);color:#fff;overflow:hidden}footer .btn{background:var(--paper);color:var(--ink);margin-top:24px}footer .btn:hover{background:#fff}footer .btn:focus-visible{outline-color:#fff}footer .wrap{display:grid;gap:14px;padding:64px 0 56px;position:relative}
+#count{position:relative;z-index:1}#count h2{font-size:clamp(34px,5vw,52px);margin-bottom:18px}.clock{display:flex;gap:clamp(8px,1.6vw,16px)}
+.clock div{width:clamp(70px,19.5vw,124px);padding:14px 4px 9px;text-align:center;background:repeating-linear-gradient(90deg,var(--del) 0 7px,#0000 7px 12px) 50% 58px/calc(100% - 20px) 2px no-repeat,var(--paper);color:var(--del);border-radius:3px;box-shadow:0 9px 18px -7px #10183acc;font:17px/1.2 Caps,Georgia,serif}
+.clock b{display:block;height:48px;margin-bottom:7px;font:400 clamp(40px,11vw,46px)/46px Caps,Georgia,serif;overflow:hidden}.clock b span{display:block}.clock b.tick span{animation:tick .3s ease-out}@keyframes tick{from{transform:translateY(-45%);opacity:0}}.quiet .clock b span{animation:none}
+@media(min-width:700px){.clock div{padding:18px 6px 12px;background-position:50% 92px,0 0;font-size:20px}.clock b{height:78px;font-size:74px;line-height:76px;margin-bottom:10px}}
+footer img{position:absolute;right:-60px;bottom:-190px;width:min(56vw,480px);max-width:none;transform:rotate(8deg)}footer .names{white-space:nowrap;font-size:clamp(30px,10vw,56px);line-height:1.1;margin-top:26px}footer .links{display:grid;justify-items:start;position:relative}
 </style>
-<footer><img src="img/corner.webp" alt=""><div class="wrap"><div id="count"><h2 id="ch">Until we say I do</h2><p class="sr" id="cs">Saturday, August 7, 2027 at 2pm</p><div id="clock" aria-hidden="true"></div></div><div class="links"><button class="link" id="again" type="button">Open the envelope again</button><a class="link" href="https://ambioncj.com">Made by ambioncj</a></div></div></footer>
+<footer><img src="img/corner.webp" alt=""><div class="wrap"><div id="count"><h2 id="ch">Until we say I do</h2><p class="sr" id="cs">Saturday, August 7, 2027 at 2pm</p><div class="clock" aria-hidden="true"></div><button class="btn save" type="button">Add to my calendar</button></div><div class="links"><p class="names">With love, Jenny &amp; Fitz</p><button class="link" id="again" type="button">Open the envelope again</button></div></div></footer>
+
+<style>
+#when{border:0;margin:auto;width:min(420px,100% - 32px);padding:30px 28px 18px;background:#fffaf1;color:var(--ink);border-radius:3px;box-shadow:0 24px 50px -12px #10183acc;text-align:center}#when[open]{animation:rise .35s both}#when::backdrop{background:#1a234899}
+#when h2{font-size:38px;margin-bottom:8px}#when ul{list-style:none;margin:22px 0 6px;padding:0;display:grid;gap:12px}#when .btn{width:100%}
+</style>
+<dialog id="when" aria-labelledby="wh"><h2 id="wh">Save our date</h2><p>Saturday, August 7, 2027<br>2pm to 10pm, Snohomish, WA</p>
+<ul><li><a class="btn" id="ap" href="jenny-and-fitz.ics">Apple Calendar</a></li><li id="gg"><a class="btn" id="gc" target="_blank" rel="noopener">Google Calendar</a></li><li><a class="btn" href="jenny-and-fitz.ics">Outlook or another calendar</a></li></ul><button class="link" id="shut" type="button">Close</button></dialog>
 
 <script>
 {
@@ -172,7 +180,10 @@ const open=()=>{if(root.classList.contains('open'))return;root.classList.add('op
 if(root.classList.contains('sealed'))inert(true);
 $('env').addEventListener('click',e=>{if(!e.target.closest('#skip'))open()});$('skip').addEventListener('click',()=>{self.write?.(false,true);finish()});
 $('again').addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});if(still.matches)return;self.unwrite?.();root.classList.add('sealed');inert(true);$('seal').focus({preventScroll:true})});
-$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Jenny & Fitzpatrick’s wedding')+'&dates=20270807T140000/20270807T220000&ctz=America/Los_Angeles&location='+encodeURIComponent('Snohomish, WA');
+// add to calendar: Apple and Outlook take the file, Google takes the link. phones that aren't Apple's see Google first
+$('gc').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Jenny & Fitzpatrick’s wedding')+'&dates=20270807T140000/20270807T220000&ctz=America/Los_Angeles&location='+encodeURIComponent('Snohomish, WA')+'&details='+encodeURIComponent('Details and replies: https://jennyandfitz.com');
+if(!/iPhone|iPad|Mac/.test(navigator.userAgent))document.querySelector('#when ul').prepend($('gg'));
+const when=$('when');document.querySelectorAll('.save').forEach(b=>b.addEventListener('click',()=>when.showModal()));$('shut').addEventListener('click',()=>when.close());when.addEventListener('click',e=>{if(e.target===when||e.target.closest('a'))when.close()});
 // the postcard
 const ids=['name','email','plus','addr','note'],ans=()=>document.querySelector('[name=ans]:checked')?.value;
 const sync=()=>{document.querySelectorAll('.on').forEach(e=>e.hidden=ans()==='no');$('from').textContent=$('name').value.trim()?'From '+$('name').value.trim():'\u00a0'};
@@ -197,9 +208,9 @@ $('edit').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=f
 }
 
 {
-const $=i=>document.getElementById(i),mq=matchMedia('(prefers-reduced-motion:reduce)'),calm={off:false,get matches(){return mq.matches||this.off}},lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+const DAY=Date.UTC(2027,7,7,21),$=i=>document.getElementById(i),mq=matchMedia('(prefers-reduced-motion:reduce)'),calm={off:false,get matches(){return mq.matches||this.off}},lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 // the stops along the walk: scroll position, what is said aloud on arrival, and the button label that leads there
-const STOPS=[[0,'Their names',''],[.23,'Their note to you: We’re making it official!','Their note'],[.455,'Three engagement photos','Their photos'],[.685,'Saturday, August 7, 2027, starting at 2pm','The day'],[.808,'Snohomish, Washington','The place'],[.957,'Until 10pm. Send your reply is the next button.','The night']];let at=0,glideId=0;
+const STOPS=[[0,'Our names',''],[.23,'A note from us: We’re making it official!','Our note'],[.455,'Three of our engagement photos','Our photos'],[.685,'Saturday, August 7, 2027, starting at 2pm','The day'],[.808,'Snohomish, Washington','The place'],[.957,'Until 10pm. Send your reply is the next button.','The night']];let at=0,glideId=0;
 const track=$('track'),stage=$('stage');let W=1,H=1,D=1;
 // scroll position to camera depth. flat stretches are where there is something to read
 const KEY=[[0,0],[.13,.3],[.24,.8],[.35,.95],[.56,2.3],[1,2.5]];
@@ -281,7 +292,8 @@ let pens=0,clockNow=-1,wrote=0,start=0;
 const penA=pen($('art'),()=>W>=H?'img/ink-l.webp':'img/ink-p.webp',3,true),penN=pen($('nm'),()=>'img/ink-n.webp',17,false);if(penN)$('gate').classList.add('gl');
 const LEN=4.3,scribe=()=>{if(!wrote){pens=0;return}const t=(performance.now()-start)/1e3;clockNow=Math.max(-1,(t-1.75)/LEN*1.12);if(!inks.every(i=>i.ok)&&t>1.7&&t<8)start=performance.now()-1700;for(const i of inks)i.draw(clockNow);if(clockNow<1.6)requestAnimationFrame(scribe);else{pens=0;clockNow=9;for(const i of inks)i.draw(9)}};
 // split the small lines into letters so they surface one at a time
-document.querySelectorAll('.names1 p').forEach((e,k)=>{const x=e.textContent;e.style.setProperty('--s',k?'5.3s':'1.9s');e.textContent='';[...x].forEach((c,i)=>{const o=document.createElement('i');o.textContent=c;o.style.setProperty('--n',i);e.append(o)})});
+{const n=Math.floor((DAY-Date.now())/864e5);if(n>0)$('togo').textContent=n+(n===1?' day':' days')+' to go'}
+let wait=1.9;document.querySelectorAll('.names1 p').forEach(e=>{const x=e.textContent;e.style.setProperty('--s',e.classList.contains('late')?'5.3s':wait+'s');wait+=x.length*.02;e.textContent='';[...x].forEach((c,i)=>{const o=document.createElement('i');o.textContent=c;o.style.setProperty('--n',i);e.append(o)})});
 let later=0,led=0;const guide=()=>document.documentElement.classList.add('guide');
 // write(): play it. write(true): only if nothing has started. write(false,true): show it finished
 self.write=(ifNot,done)=>{if(ifNot&&wrote)return;if(!ifNot&&!done&&wrote)return;wrote=1;const G=$('gate');G.classList.remove('blank');clearTimeout(later);if(done||calm.matches){G.classList.remove('ink');clockNow=9;for(const i of inks)i.draw(9);self.bloom();guide();return}
@@ -292,12 +304,12 @@ sheet.onload=()=>{if(born!==null&&!ran){born=performance.now();ran=1;grow()}};
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);for(const c of[wr,$('fly')]){c.width=W*D;c.height=H*D}const st=$('st'),sx=st.getContext('2d');st.width=W*D;st.height=H*.62*D;let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<150;i++){sx.fillStyle=rnd()<.2?'#ffe9b8':'#fff';sx.globalAlpha=.35+rnd()*.6;sx.beginPath();sx.arc(rnd()*st.width,rnd()*st.height,(.5+rnd()**3*1.7)*D,0,7);sx.fill()}plant();for(const i of inks)i.size();if(born!==null&&!ran){ran=1;grow()}kick()};
 $('mo').addEventListener('click',()=>{calm.off=!calm.off;$('mo').setAttribute('aria-pressed',calm.off);document.documentElement.classList.toggle('quiet',calm.off);cur=-1;if(calm.off&&wrote)self.write(false,true);count();kick()});$('mo').hidden=mq.matches;mq.addEventListener('change',()=>{$('mo').hidden=mq.matches;cur=-1;kick()});
 // the countdown, to 2pm in Snohomish on the day. with motion paused it moves once a minute and leaves out the seconds
-const DAY=Date.UTC(2027,7,7,21),OVER=Date.UTC(2027,7,8,5),clock=$('clock');let beat=0;
+const OVER=Date.UTC(2027,7,8,5),clocks=document.querySelectorAll('.clock');let beat=0;
 const count=()=>{clearTimeout(beat);const now=Date.now(),left=Math.max(0,Math.ceil((DAY-now)/1e3));
-  if(!left){clock.hidden=true;$('ch').textContent=now<OVER?'Today we say I do':'We said I do';$('cs').hidden=now>=OVER;if(now<OVER)beat=setTimeout(count,6e4);return}
+  if(!left){clocks.forEach(c=>c.hidden=true);$('ch').textContent=now<OVER?'Today we say I do':'We said I do';$('cs').hidden=now>=OVER;if(now<OVER)beat=setTimeout(count,6e4);return}
   const u=[['Day',Math.floor(left/86400)],['Hour',Math.floor(left/3600)%24],['Minute',Math.floor(left/60)%60]];if(!calm.matches)u.push(['Second',left%60]);
-  if(clock.children.length!==u.length)clock.replaceChildren(...u.map(()=>{const d=document.createElement('div');d.append(document.createElement('b'),document.createElement('span'));return d}));
-  u.forEach(([n,v],i)=>{const[b,l]=clock.children[i].children,x=i&&v<10?'0'+v:''+v;if(b.textContent!==x){const o=document.createElement('span');o.textContent=x;b.replaceChildren(o);b.classList.toggle('tick',b.dataset.on==='1');b.dataset.on='1'}l.textContent=n+(v===1?'':'s')});
+  for(const clock of clocks){if(clock.children.length!==u.length)clock.replaceChildren(...u.map(()=>{const d=document.createElement('div');d.append(document.createElement('b'),document.createElement('span'));return d}));
+  u.forEach(([n,v],i)=>{const[b,l]=clock.children[i].children,x=i&&v<10?'0'+v:''+v;if(b.textContent!==x){const o=document.createElement('span');o.textContent=x;b.replaceChildren(o);b.classList.toggle('tick',b.dataset.on==='1');b.dataset.on='1'}l.textContent=n+(v===1?'':'s')})}
   $('cs').textContent=u[0][1]+' days to go. Saturday, August 7, 2027 at 2pm';beat=setTimeout(count,calm.matches?6e4-now%6e4:1000-now%1000+5)};
 count();document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(beat):count());
 const halt=()=>{cancelAnimationFrame(glideId);glideId=0};for(const e of['wheel','touchstart','keydown'])addEventListener(e,x=>{if(e!=='keydown'||!/^(Enter| |Tab|Shift)$/.test(x.key))halt()},{passive:true});

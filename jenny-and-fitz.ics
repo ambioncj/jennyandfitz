@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jenny and Fitz//Save the date//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-2027-08-07@jennyandfitz.com
+DTSTAMP:20261231T000000Z
+DTSTART:20270807T210000Z
+DTEND:20270808T050000Z
+SUMMARY:Jenny & Fitzpatrick’s wedding
+LOCATION:Snohomish\, WA
+DESCRIPTION:Details and replies: https://jennyandfitz.com
+URL:https://jennyandfitz.com/
+END:VEVENT
+END:VCALENDAR
