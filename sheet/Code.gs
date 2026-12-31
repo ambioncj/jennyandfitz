@@ -110,7 +110,7 @@ function sendGuest(to, r, bcc) {
     + (place ? '\nMailing your invite to: ' + place : '') + '\n\n' + next + '\n\nAdd it to Google Calendar: ' + google + '\nApple or Outlook: ' + file
     + '\n\n' + fix + '\n\nWith love,\nJenny & Fitz\n' + SITE;
   const row = (k, v) => '<tr><td style="padding:3px 16px 3px 0;color:#5a6690;vertical-align:top;white-space:nowrap">' + k + '</td><td style="padding:3px 0">' + esc(v) + '</td></tr>';
-  const button = (url, label) => '<a href="' + esc(url) + '" style="background:#41539a;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:3px;display:inline-block;margin:0 8px 10px 0">' + label + '</a>';
+  const button = (url, label) => '<a href="' + esc(url) + '" style="color:#41539a;border:2px solid #41539a;font-weight:bold;text-decoration:none;padding:11px 19px;border-radius:3px;display:inline-block;margin:0 8px 10px 0">' + label + '</a>';
   const html = '<div style="background:#9fb6dc;padding:28px 12px"><div style="max-width:520px;margin:auto;background:#fffaf1;border-radius:4px;overflow:hidden;color:#263257;font:17px/1.6 Georgia,serif">'
     + '<img src="' + SITE + 'email.jpg" width="520" alt="Jenny and Fitz smiling on the beach" style="display:block;width:100%;height:auto;border:0">'
     + '<div style="padding:30px 30px 34px"><h1 style="margin:0 0 18px;font:italic 36px/1.15 Georgia,serif;color:#41539a">You’re on the list!</h1>'
